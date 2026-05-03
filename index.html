@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manejo de la Insuficiencia Cardíaca — Por Tipo y Fase</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #21262d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --fer: #3fb950;
+    --fep: #d2a679;
+    --felr: #a371f7;
+    --aguda: #f85149;
+    --avanzada: #e3b341;
+    --warning: #d29922;
+    --info: #388bfd;
+    --geriat: #79c0ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.75; }
+
+  .hero { background: linear-gradient(135deg, #0d1117 0%, #0e1a2b 50%, #0d1117 100%); border-bottom: 1px solid var(--border); padding: 64px 40px 56px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(88,166,255,.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .16em; color: var(--accent); text-transform: uppercase; border: 1px solid rgba(88,166,255,.3); border-radius: 20px; padding: 4px 14px; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.2; color: #fff; margin-bottom: 12px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.05rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-style: italic; }
+  .hero-sources { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #484f58; letter-spacing: .05em; }
+  .nice-badge { display: inline-block; background: rgba(248,81,73,.15); border: 1px solid rgba(248,81,73,.3); color: #f85149; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 10px; border-radius: 12px; margin-left: 8px; vertical-align: middle; }
+
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+
+  .nav-tabs { display: flex; gap: 4px; padding: 20px 0 0; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .05em; padding: 9px 18px; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; cursor: pointer; background: transparent; color: var(--muted); transition: all .2s; white-space: nowrap; }
+  .nav-tab:hover { color: var(--text); background: var(--surface); }
+  .nav-tab.active { background: var(--surface); border-color: var(--border); color: #fff; }
+  .nav-tab .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
+
+  .section { display: none; padding: 48px 0 64px; }
+  .section.active { display: block; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; margin-bottom: 6px; line-height: 1.2; }
+  .section-subtitle { font-size: .95rem; color: var(--muted); margin-bottom: 36px; font-style: italic; }
+
+  .prose h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; margin: 32px 0 10px; color: #cdd9e5; }
+  .prose h3:first-child { margin-top: 0; }
+  .prose p { margin-bottom: 14px; color: #adbac7; font-size: .98rem; }
+  .prose p strong { color: var(--text); font-weight: 600; }
+  .callout { border-left: 3px solid; padding: 12px 18px; border-radius: 0 6px 6px 0; margin: 20px 0; background: rgba(255,255,255,.03); font-size: .9rem; color: #adbac7; }
+  .callout.fer { border-color: var(--fer); }
+  .callout.fep { border-color: var(--fep); }
+  .callout.felr { border-color: var(--felr); }
+  .callout.aguda { border-color: var(--aguda); }
+  .callout.avanzada { border-color: var(--avanzada); }
+  .callout.info { border-color: var(--info); }
+  .callout.geriat { border-color: var(--geriat); }
+  .callout.nice { border-color: #f85149; background: rgba(248,81,73,.06); }
+
+  .algo-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 36px; margin-top: 36px; overflow-x: auto; }
+  .algo-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+  .algo-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .node { border-radius: 8px; padding: 12px 18px; font-size: .875rem; line-height: 1.4; position: relative; }
+  .node-start { background: rgba(88,166,255,.12); border: 1.5px solid rgba(88,166,255,.4); color: #79c0ff; font-weight: 600; text-align: center; border-radius: 24px; padding: 12px 24px; }
+  .node-action-fer { background: rgba(63,185,80,.1); border: 1.5px solid rgba(63,185,80,.35); color: #3fb950; }
+  .node-action-fep { background: rgba(210,167,121,.1); border: 1.5px solid rgba(210,167,121,.35); color: var(--fep); }
+  .node-action-felr { background: rgba(163,113,247,.1); border: 1.5px solid rgba(163,113,247,.35); color: #a371f7; }
+  .node-action-aguda { background: rgba(248,81,73,.1); border: 1.5px solid rgba(248,81,73,.35); color: #f85149; }
+  .node-action-avanzada { background: rgba(227,179,65,.1); border: 1.5px solid rgba(227,179,65,.35); color: var(--avanzada); }
+  .node-action-geriat { background: rgba(121,192,255,.1); border: 1.5px solid rgba(121,192,255,.35); color: var(--geriat); }
+  .node-warning { background: rgba(210,153,34,.1); border: 1.5px solid rgba(210,153,34,.35); color: #d2a520; }
+  .node-universal { background: var(--surface2); border: 1.5px solid var(--border); color: #adbac7; }
+
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 560px; }
+  .arrow { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 18px; padding: 4px 0; line-height: 1; }
+  .arrow-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .06em; color: var(--muted); margin-top: 2px; text-align: center; }
+  .flow-row { display: flex; gap: 16px; align-items: flex-start; width: 100%; justify-content: center; }
+  .flow-col { display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 260px; }
+  .flow-col-title { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 12px; border-radius: 4px; margin-bottom: 8px; font-weight: 500; width: 100%; text-align: center; }
+
+  .steps { list-style: none; padding: 0; margin: 8px 0 0; }
+  .steps li { padding: 3px 0 3px 18px; position: relative; font-size: .82rem; line-height: 1.4; color: inherit; opacity: .9; }
+  .steps li::before { content: '->'; position: absolute; left: 0; opacity: .5; font-size: .7rem; font-family: 'JetBrains Mono', monospace; }
+
+  .step-num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.1); font-size: .7rem; text-align: center; line-height: 18px; margin-right: 6px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
+  .pill { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 500; padding: 2px 7px; border-radius: 10px; margin-left: 5px; vertical-align: middle; letter-spacing: .04em; }
+  .pill-ia { background: rgba(88,166,255,.15); color: #58a6ff; border: 1px solid rgba(88,166,255,.25); }
+  .pill-new { background: rgba(248,81,73,.15); color: #f85149; border: 1px solid rgba(248,81,73,.25); }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 32px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; transition: border-color .2s, transform .2s; }
+  .card:hover { transform: translateY(-2px); }
+  .card.fer { border-top: 3px solid var(--fer); }
+  .card.fep { border-top: 3px solid var(--fep); }
+  .card.felr { border-top: 3px solid var(--felr); }
+  .card.aguda { border-top: 3px solid var(--aguda); }
+  .card.avanzada { border-top: 3px solid var(--avanzada); }
+  .card.geriat { border-top: 3px solid var(--geriat); }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: #fff; line-height: 1.3; }
+  .card-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 8px; border-radius: 12px; white-space: nowrap; margin-left: 8px; }
+  .badge-fer { background: rgba(63,185,80,.15); color: var(--fer); border: 1px solid rgba(63,185,80,.25); }
+  .badge-fep { background: rgba(210,167,121,.15); color: var(--fep); border: 1px solid rgba(210,167,121,.25); }
+  .badge-felr { background: rgba(163,113,247,.15); color: var(--felr); border: 1px solid rgba(163,113,247,.25); }
+  .badge-aguda { background: rgba(248,81,73,.15); color: var(--aguda); border: 1px solid rgba(248,81,73,.25); }
+  .badge-avanzada { background: rgba(227,179,65,.15); color: var(--avanzada); border: 1px solid rgba(227,179,65,.25); }
+  .badge-geriat { background: rgba(121,192,255,.15); color: var(--geriat); border: 1px solid rgba(121,192,255,.25); }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li { font-size: .84rem; color: #adbac7; padding: 4px 0 4px 16px; border-bottom: 1px solid rgba(255,255,255,.04); position: relative; }
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li::before { content: '.'; position: absolute; left: 4px; color: var(--muted); font-size: 1.2rem; line-height: 1; }
+  .card ul li strong { color: #cdd9e5; }
+
+  .algo-svg-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin-top: 28px; overflow-x: auto; }
+  .page-footer { border-top: 1px solid var(--border); padding: 28px 32px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #484f58; text-align: center; letter-spacing: .04em; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 40px 20px 36px; }
+    .container { padding: 0 16px; }
+    .algo-wrap { padding: 20px 16px; }
+  }
+</style>
+</head>
+<nav class="menu-navegacion">
+    <a href="index.html">Algoritmo</a>
+    <a href="comparativa.html">Guías GPC</a>
+    <a href="farmacos.html">Farmacología</a>
+    <a href="renal.html">Función Renal</a>
+</nav>
+<div class="hero">
+  <div class="hero-tag">Cardiologia Geriatrica — Guias ESC · AHA/ACC · NICE · SEMI</div>
+  <h1>Manejo de la <span>Insuficiencia Cardiaca</span><br>Por Tipo y Por Fase</h1>
+  <p>Texto narrativo integrado y algoritmo de decision clinica, sintetizados desde las guias de practica clinica internacionales con enfasis en el paciente anciano</p>
+  <div class="hero-sources">ESC 2021/2023 · AHA/ACC 2022/2024 · NICE NG106 sep 2025 · SEMI 2022 · Manual Cardiopatia Anciano (Diez Villanueva 2018) · Warner et al. JPPR 2022 · Miles et al. BMJ 2026</div>
+</div>
+
+<div class="container">
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('overview',this)"><span class="dot" style="background:#58a6ff"></span>Vision General</button>
+    <button class="nav-tab" onclick="showSection('geriat',this)"><span class="dot" style="background:#79c0ff"></span>IC en el Anciano</button>
+    <button class="nav-tab" onclick="showSection('fer',this)"><span class="dot" style="background:#3fb950"></span>IC-FEr</button>
+    <button class="nav-tab" onclick="showSection('fep',this)"><span class="dot" style="background:#d2a679"></span>IC-FEp</button>
+    <button class="nav-tab" onclick="showSection('felr',this)"><span class="dot" style="background:#a371f7"></span>IC-FElr</button>
+    <button class="nav-tab" onclick="showSection('aguda',this)"><span class="dot" style="background:#f85149"></span>Fase Aguda</button>
+    <button class="nav-tab" onclick="showSection('avanzada',this)"><span class="dot" style="background:#e3b341"></span>IC Avanzada</button>
+    <button class="nav-tab" onclick="showSection('algo',this)"><span class="dot" style="background:#79c0ff"></span>Algoritmo Global</button>
+  </nav>
+</div>
+
+<div class="container">
+
+<!-- OVERVIEW -->
+<section id="overview" class="section active">
+  <div class="section-title">Clasificacion y Marco Conceptual</div>
+  <div class="section-subtitle">La IC como sindrome clinico heterogeneo: bases para una estrategia terapeutica diferenciada</div>
+  <div class="prose">
+    <h3>Por que clasificar la IC antes de tratar?</h3>
+    <p>La insuficiencia cardiaca (IC) no es una unica enfermedad, sino un <strong>sindrome clinico final</strong> que resulta de multiples etiologias y cursa con fisiopatologias distintas. La clasificacion segun la fraccion de eyeccion del ventriculo izquierdo (FEVI) es hoy el eje terapeutico principal, porque la evidencia farmacologica solida se ha generado en subtipos muy concretos.</p>
+    <p>Simultaneamente, la <strong>fase de la enfermedad</strong> (cronica estable, descompensacion aguda, IC avanzada refractaria o situacion de final de vida) determina la urgencia de las intervenciones, los objetivos terapeuticos y el balance entre prolongar la vida y controlar sintomas.</p>
+    <div class="callout info"><strong>Principio clave en geriatria:</strong> En el paciente anciano, el deterioro cognitivo, la fragilidad, la polifarmacia y las comorbilidades extracardiacas condicionan las decisiones tanto o mas que la FEVI. La adherencia a las guias reporta beneficio tambien en ancianos, pero la titracion debe ser mas lenta y la monitorizacion mas estrecha.</div>
+    <div class="callout nice"><strong>Cambio mayor NICE NG106 septiembre 2025:</strong> NICE abandona el abordaje secuencial en IC-FEr y recomienda ofrecer los 4 farmacos simultaneamente desde el inicio. Ademas incorpora por primera vez recomendaciones para IC-FElr y IC-FEp, y anade hierro IV como nueva recomendacion en IC-FEr.</div>
+    <h3>Los tres tipos segun FEVI</h3>
+    <p><strong>IC con fraccion de eyeccion reducida (IC-FEr):</strong> FEVI menor del 40%. Es el subtipo con mayor evidencia terapeutica. El cuarteto farmacologico (IECA/ARNI + betabloqueante + ARM + iSGLT2) reduce la mortalidad en un 50-60%. NICE 2025 recomienda iniciarlos de forma simultanea.</p>
+    <p><strong>IC con fraccion de eyeccion levemente reducida (IC-FElr):</strong> FEVI 40-49%. Zona de transicion. NICE 2025 la reconoce por primera vez como entidad propia con recomendacion de considerar el cuarteto, con la excepcion de que el ARNI no es coste-efectivo frente a ARA-II en este subtipo.</p>
+    <p><strong>IC con fraccion de eyeccion preservada (IC-FEp):</strong> FEVI mayor o igual al 50%. Predomina en mujeres mayores con HTA, obesidad y FA. NICE 2025 recomienda por primera vez ARM + iSGLT2 en este subtipo.</p>
+    <h3>Las fases de la enfermedad</h3>
+    <p>Los estadios AHA/ACC A-B-C-D describen la evolucion estructural. La clase NYHA (I-IV) describe la limitacion funcional actual. En terminos operativos distinguimos: <strong>IC cronica estable</strong>, <strong>descompensacion aguda</strong> e <strong>IC avanzada estadio D</strong>.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card geriat">
+      <div class="card-header"><div class="card-title">IC en el Paciente Anciano</div><span class="card-badge badge-geriat">Geriatria</span></div>
+      <ul>
+        <li><strong>Prevalencia:</strong> 10-20% en mayores de 70 anos</li>
+        <li><strong>Fragilidad:</strong> Condiciona todo el manejo — FRAIL, Fried</li>
+        <li><strong>Polifarmacia:</strong> Revision STOPP/START obligatoria</li>
+        <li><strong>ARM:</strong> Mayor riesgo renal en mayores de 75 anos (Warner 2022)</li>
+        <li><strong>Paliativos:</strong> NECPAL + NAT:PD-HF — integracion precoz</li>
+      </ul>
+    </div>
+    <div class="card fer">
+      <div class="card-header"><div class="card-title">IC con FE Reducida</div><span class="card-badge badge-fer">FE &lt; 40%</span></div>
+      <ul>
+        <li><strong>Cuarteto simultaneo:</strong> IECA/ARNI + BB + ARM + iSGLT2 <span class="nice-badge">NICE 2025</span></li>
+        <li><strong>Hierro IV:</strong> Nueva recomendacion NICE 2025</li>
+        <li><strong>Dispositivos:</strong> DAI, TRC (QRS mayor o igual 130 ms + BRI)</li>
+        <li><strong>Evidencia:</strong> Clase I/A en guias ESC/AHA</li>
+        <li><strong>Anciano:</strong> Misma eficacia; titular mas lento</li>
+      </ul>
+    </div>
+    <div class="card fep">
+      <div class="card-header"><div class="card-title">IC con FE Preservada</div><span class="card-badge badge-fep">FE mayor o igual 50%</span></div>
+      <ul>
+        <li><strong>ARM + iSGLT2:</strong> Nuevas recomendaciones NICE 2025</li>
+        <li><strong>HTA:</strong> Control estricto de PA, prioritario</li>
+        <li><strong>FA:</strong> Anticoagulacion + control de frecuencia</li>
+        <li><strong>Finerenona:</strong> Evaluacion NICE prevista 2026</li>
+        <li><strong>Anciano:</strong> Comorbilidades extracardiacas dominan el pronostico</li>
+      </ul>
+    </div>
+    <div class="card felr">
+      <div class="card-header"><div class="card-title">IC con FE Levemente Reducida</div><span class="card-badge badge-felr">FE 40-49%</span></div>
+      <ul>
+        <li><strong>NICE 2025:</strong> Primera vez incluida como entidad propia</li>
+        <li><strong>Cuarteto:</strong> Considerar IECA+BB+ARM+iSGLT2</li>
+        <li><strong>ARNI:</strong> No recomendado en FElr (NICE 2025 — no coste-efectivo)</li>
+        <li><strong>iSGLT2:</strong> Mejor evidencia actual (DELIVER)</li>
+        <li><strong>Anciano:</strong> Individualizar segun comorbilidad</li>
+      </ul>
+    </div>
+    <div class="card aguda">
+      <div class="card-header"><div class="card-title">Descompensacion Aguda</div><span class="card-badge badge-aguda">Urgencia</span></div>
+      <ul>
+        <li><strong>Identificar:</strong> Factor precipitante siempre</li>
+        <li><strong>Congestion:</strong> Furosemida IV = misma dosis oral convertida</li>
+        <li><strong>Hierro IV:</strong> Evaluar deficit en toda descompensacion IC-FEr</li>
+        <li><strong>No iniciar:</strong> BB ni ARNI en fase aguda activa</li>
+        <li><strong>Anciano:</strong> Mayor riesgo de deterioro renal y delirium</li>
+      </ul>
+    </div>
+    <div class="card avanzada">
+      <div class="card-header"><div class="card-title">IC Avanzada (Estadio D)</div><span class="card-badge badge-avanzada">Estadio D</span></div>
+      <ul>
+        <li><strong>Criterios:</strong> Sintomas severos pese a GDMT optimo</li>
+        <li><strong>Opciones:</strong> DAV, trasplante cardiaco, levosimendan</li>
+        <li><strong>Derivacion:</strong> Valorar en menores de 75 anos sin comorbilidades graves</li>
+        <li><strong>Paliativos:</strong> Siempre paralelos al tratamiento activo</li>
+        <li><strong>Anciano:</strong> Priorizar calidad de vida sobre supervivencia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- IC EN EL ANCIANO -->
+<section id="geriat" class="section">
+  <div class="section-title" style="color: var(--geriat)">IC en el Paciente Geriatrico</div>
+  <div class="section-subtitle">Fragilidad, valoracion geriátrica integral, fases de la enfermedad, polifarmacia y final de vida</div>
+  <div class="prose">
+    <h3>Epidemiologia y particularidades</h3>
+    <p>La IC es la causa mas frecuente de hospitalizacion en mayores de 80 anos, con una prevalencia del 10-20% en mayores de 70 anos. La mortalidad al ano tras la primera hospitalizacion supera el 25-30%. En este grupo de edad, la <strong>IC-FEp es el subtipo predominante</strong> (hasta el 50% de los casos), frecuentemente asociada a HTA, FA, DM2 y obesidad.</p>
+    <p>La presentacion puede ser atipica: fatiga, confusion, anorexia o caidas, sin disnea prominente. El deterioro cognitivo esta presente en el 25-75% de los casos y complica el autocuidado y la adherencia. La polifarmacia (5 o mas farmacos) afecta a mas del 80% de los pacientes ancianos con IC.</p>
+    <div class="callout geriat"><strong>Principio rector:</strong> La fragilidad, las comorbilidades y los objetivos individuales del paciente deben modular toda decision terapeutica, incluyendo la intensidad del tratamiento farmacologico, la indicacion de dispositivos y el momento de reorientar hacia cuidados paliativos.</div>
+
+    <h3>Valoracion Geriatrica Integral (VGI)</h3>
+    <p>La VGI debe integrarse en toda decision terapeutica en pacientes mayores de 75 anos o con signos de fragilidad, independientemente de la edad cronologica. Los dominios clave son: fragilidad, cognicion, funcionalidad, nutricion y situacion social.</p>
+    <div class="callout geriat"><strong>Escala FRAIL:</strong> Fatiga · Resistencia (subir escaleras) · Ambulacion (caminar una manzana) · Illnesses (mas de 5 enfermedades) · Loss of weight (perdida de peso mayor del 5%). 0 = robusto · 1-2 = prefragil · 3 o mas = fragil.</div>
+    <div class="callout geriat"><strong>Fenotipo de Fried:</strong> Perdida de peso involuntaria · Agotamiento · Baja actividad fisica · Lentitud de marcha (menos de 0.8 m/s) · Debilidad muscular. 3 o mas criterios = fragil.</div>
+    <p>En el paciente fragil (FRAIL 3 o mas): iniciar los farmacos de uno en uno cada 1-2 semanas, monitorizar PA, FC, Cr y K antes de anadir el siguiente. No es necesario alcanzar dosis objetivo si hay intolerancia. El objetivo es optimizar progresivamente, no alcanzar dosis maximas a cualquier coste.</p>
+
+    <h3>Fases de la enfermedad en el anciano</h3>
+    <p>La trayectoria de la IC en el anciano es frecuentemente no lineal, con multiples hospitalizaciones y deterioro funcional acumulativo. Los estadios AHA/ACC A-B-C-D son utiles: el estadio A incluye pacientes con factores de riesgo sin cardiopatia; B, cardiopatia estructural asintomatica; C, IC sintomatica; D, IC refractaria.</p>
+    <p>Cada hospitalizacion por descompensacion conlleva riesgo de sindrome de inmovilizacion, sarcopenia, deterioro cognitivo agudo (delirium) y perdida funcional frecuentemente no recuperada. El riesgo de reingreso a 30 dias supera el 25%.</p>
+    <div class="callout geriat"><strong>STRONG-HF en el anciano:</strong> La intensificacion precoz del GDMT tras el alta (visita a 1-2 semanas) ha demostrado reducir reingresos. En el anciano fragil, titular mas lentamente pero no diferir la optimizacion.</div>
+
+    <h3>Polifarmacia y criterios STOPP/START</h3>
+    <p>La revision sistematica de medicacion con herramientas STOPP/START debe realizarse al menos anualmente o tras cada hospitalizacion en todo anciano con IC.</p>
+    <div class="callout aguda"><strong>STOPP — farmacos a evitar en IC:</strong> AINEs y COX-2 (retencion hidrosalina, descompensacion IC) · Verapamilo y diltiazem (inotropico negativo en FEr) · Glitazonas (retencion de liquidos) · Dronedarona (mayor mortalidad en IC-FEr) · Cilostazol (contraindicado en IC) · Antidepresivos triciclicos (hipotension ortostatica).</div>
+    <div class="callout fer"><strong>START — farmacos a considerar:</strong> IECA/ARNI en IC-FEr · BB cardioselectivo en IC-FEr estable · Anticoagulante oral en IC con FA · Estatina en IC isquemica · iSGLT2 en IC-FEr, IC-FElr e IC-FEp (NICE 2025).</div>
+    <div class="callout avanzada"><strong>ARM en mayores de 75 anos — riesgo especifico (Warner et al. 2022, JACC HF; Ferreira JP et al. 2019, JACC HF):</strong> Mayor riesgo de deterioro renal agudo e hiperpotasemia. Monitorizar K y creatinina a 1-2 semanas del inicio y tras cada cambio de dosis. Considerar dosis reducidas (25 mg/d o en dias alternos) o quelantes de potasio (patiromer, SZC) antes de suspender el ARM.</div>
+
+    <h3>Herramientas de cribado paliativo</h3>
+    <p>El <strong>NECPAL CCOMS-ICO</strong> utiliza la pregunta sorpresa: "Le sorprenderia que este paciente falleciera en los proximos 12 meses?". Una respuesta negativa indica necesidades paliativas. El <strong>NAT:PD-HF</strong> es un instrumento especifico para IC avanzada que evalua sintomas, informacion, apoyo emocional y planificacion anticipada.</p>
+
+    <h3>Decisiones al final de la vida</h3>
+    <p>La planificacion anticipada de decisiones (PAD) debe iniciarse en la fase C avanzada o D. Incluye documentar preferencias sobre RCP, UCI y ventilacion; revisar la indicacion del DAI activo (desactivar si el objetivo cambia a confort); y comunicar de forma honesta y compasiva la trayectoria de la enfermedad.</p>
+    <div class="callout avanzada"><strong>Control de sintomas en fase paliativa:</strong> Disnea: morfina 1-2 mg/4h VO mas furosemida para congestion. Dolor: evitar AINEs, paracetamol de eleccion. Ansiedad: benzodiacepinas a dosis bajas. Fatiga: reducir farmacos no paliativos. Edemas: diureticos por confort, no por objetivos analiticos.</div>
+  </div>
+
+  <div class="algo-wrap">
+    <div class="algo-title">Algoritmo — Toma de Decisiones en IC Geriatrica</div>
+    <div class="flow">
+      <div class="node node-start" style="width:440px">Paciente con IC mayor o igual de 75 anos o con sospecha de fragilidad</div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-geriat" style="width:480px">
+        <span class="step-num">1</span><strong>Valoracion Geriatrica Integral</strong>
+        <ul class="steps">
+          <li>Fragilidad: FRAIL / Fenotipo de Fried</li>
+          <li>Funcionalidad: Barthel / SPPB / prueba marcha 6 min</li>
+          <li>Cognicion: Pfeiffer / MoCA</li>
+          <li>Nutricion: MNA — valorar caquexia cardiaca</li>
+          <li>Pronostico: NECPAL — pregunta sorpresa</li>
+        </ul>
+      </div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-warning" style="width:480px; text-align:center"><strong>Resultado de la VGI</strong></div>
+      <div class="arrow">&#8595;</div>
+      <div class="flow-row" style="align-items:flex-start; gap:12px">
+        <div class="flow-col" style="max-width:230px">
+          <div class="node node-action-fer" style="width:100%; font-size:.8rem">
+            <strong>Robusto / Prefragil</strong><br>
+            <ul class="steps">
+              <li>Tratamiento segun guias</li>
+              <li>Cuarteto simultaneo NICE 2025</li>
+              <li>Titular progresivamente</li>
+              <li>Objetivos: reducir mortalidad y reingresos</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flow-col" style="max-width:230px">
+          <div class="node node-action-geriat" style="width:100%; font-size:.8rem">
+            <strong>Fragil (FRAIL mayor o igual 3)</strong><br>
+            <ul class="steps">
+              <li>Inicio cauteloso, dosis bajas</li>
+              <li>Un farmaco cada 1-2 semanas</li>
+              <li>Priorizar calidad de vida</li>
+              <li>Valorar carga terapeutica</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flow-col" style="max-width:230px">
+          <div class="node node-action-avanzada" style="width:100%; font-size:.8rem">
+            <strong>NECPAL positivo / Fase D</strong><br>
+            <ul class="steps">
+              <li>NAT:PD-HF</li>
+              <li>Planificacion anticipada</li>
+              <li>Reorientar a paliativos</li>
+              <li>Desactivar DAI si procede</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="arrow" style="margin-top:12px">&#8595;<div class="arrow-label">En todos los casos — medidas universales</div></div>
+      <div class="node node-universal" style="width:480px; font-size:.88rem">
+        <strong style="color:#cdd9e5">Revision STOPP/START · Monitorizacion K y Cr en ARM · Prevencion delirium en hospitalizacion · Seguimiento estrecho post-alta · Apoyo al cuidador</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IC-FEr -->
+<section id="fer" class="section">
+  <div class="section-title" style="color: var(--fer)">IC con Fraccion de Eyeccion Reducida</div>
+  <div class="section-subtitle">FEVI menor del 40% — El subtipo con mayor evidencia farmacologica — Cuarteto simultaneo desde NICE 2025</div>
+  <div class="prose">
+    <h3>Diagnostico y evaluacion inicial</h3>
+    <p>El diagnostico de IC-FEr exige la combinacion de <strong>sintomas y/o signos tipicos de IC</strong> con la demostracion ecocardiografica de <strong>FEVI menor del 40%</strong>. Los peptidos natriureticos tienen un valor predictivo negativo mayor del 98%. En ancianos sus valores basales son mas altos y los umbrales diagnosticos no estan estandarizados. El deterioro cognitivo esta presente en el 25-75% de los casos y complica la adherencia.</p>
+    <h3>El cuarteto farmacologico — estrategia simultanea (NICE 2025)</h3>
+    <p>Las guias ESC 2023 y AHA/ACC 2022 recomendaban ya iniciar el cuarteto de forma simultanea o secuencial rapida. <strong>NICE 2025 abandona definitivamente el enfoque escalonado</strong> y recomienda ofrecer los 4 farmacos desde el inicio, adaptando el orden a sintomas, comorbilidades, fragilidad y preferencias del paciente. No es necesario optimizar la dosis de un farmaco antes de introducir el siguiente.</p>
+    <div class="callout fer"><strong>IECA o ARNI:</strong> Primera linea. Reducen mortalidad 20-25%. ARNI sustituye al IECA (nunca se suman). Washout obligatorio de 36h desde IECA antes de iniciar ARNI. NICE 2025: si intolerancia a IECA por causa distinta a angioedema, iniciar directamente ARNI+BB+ARM+iSGLT2. Si angioedema, ARNI contraindicado y usar ARA-II.</div>
+    <div class="callout fer"><strong>Betabloqueantes:</strong> Bisoprolol, carvedilol, metoprolol succinato, nebivolol. Reducen mortalidad 34%. En mayores de 70 anos, nebivolol tiene mejor perfil vasodilatador (SENIORS). Iniciar muy lentamente. No iniciar en IC descompensada activa.</div>
+    <div class="callout fer"><strong>ARM (espironolactona/eplerenona):</strong> Reduccion mortalidad 30% (RALES). NICE 2025: primera linea simultanea. En mayores de 75 anos: mayor riesgo de deterioro renal e hiperpotasemia (Warner 2022; Ferreira 2019). Monitorizar K y Cr a los 7 dias, 1 mes y 3 meses. Si K mayor de 5.5: considerar quelante antes de suspender (patiromer, SZC).</div>
+    <div class="callout fer"><strong>iSGLT2 (dapagliflozina, empagliflozina 10 mg/dia):</strong> Clase I en ESC 2023. NICE 2025: primera linea simultanea (antes era paso 2-3). Reducen endpoint combinado 25% (DAPA-HF, EMPEROR-Reduced). Bien tolerados en mayores de 75 anos sin ajuste de dosis por edad. Beneficio atenuado si FEVI mayor del 60%.</div>
+    <h3>Hierro IV — nueva recomendacion NICE 2025</h3>
+    <p>NICE 2025 incorpora por primera vez la recomendacion de considerar hierro IV en IC-FEr. Evaluar ferritina, TSAT y hemoglobina en todos los pacientes. Indicacion: Hb menor de 150 g/L mas deficit de hierro (TSAT menor del 20% o ferritina menor de 100 ng/ml). Preparados: carboximaltosa ferrica, sacarosa ferrica o derisomaltosa ferrica. Evidencia: FAIR-HF, FAIR-HF2 (Anker, JAMA 2025), IRONMAN, CONFIRM-HF.</p>
+    <h3>Tratamientos adicionales</h3>
+    <p><strong>Ivabradina:</strong> Si ritmo sinusal, FEVI igual o menor de 35%, FC mayor o igual de 70 lpm (ESC/AHA/Manual espanol) o mayor o igual de 75 lpm (NICE) a pesar de betabloqueante a dosis maxima tolerada. Reduccion hospitalizaciones 26% (SHIFT).</p>
+    <p><strong>Digoxina:</strong> IC-FEr sintomatica pese a tratamiento maximo o FA con respuesta ventricular rapida. Niveles objetivo 0.5-0.9 ng/mL. Alto riesgo en ancianos: ventana terapeutica estrecha, interacciones multiples.</p>
+    <h3>Dispositivos</h3>
+    <p><strong>DAI:</strong> FEVI igual o menor de 35% a pesar de GDMT optimo durante 3 meses, esperanza de vida mayor de 1 ano, CF NYHA I-III. En ancianos muy fragiles, sopesar con calidad de vida y deseos del paciente.</p>
+    <p><strong>TRC:</strong> QRS mayor o igual de 130 ms con morfologia de bloqueo de rama izquierda mas FEVI igual o menor de 35%. Beneficio similar en ancianos; evaluar fragilidad previa al implante.</p>
+  </div>
+  <div class="algo-wrap">
+    <div class="algo-title">Algoritmo Terapeutico — IC-FEr Cronica Estable (NICE 2025)</div>
+    <div class="flow">
+      <div class="node node-start" style="width:400px">Paciente con IC-FEr sintomatica (FEVI menor del 40%)</div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-fer" style="width:480px">
+        <span class="step-num">1</span><strong>Cuarteto simultaneo</strong> — IECA + BB + ARM + iSGLT2 <span class="pill pill-new">NICE 2025</span>
+        <ul class="steps">
+          <li>Orden segun sintomas, comorbilidades, fragilidad y preferencias</li>
+          <li>No necesario optimizar dosis de un farmaco antes de introducir el siguiente</li>
+          <li>Anciano fragil: introducir uno cada 1-2 semanas — monitorizar PA, FC, Cr, K</li>
+        </ul>
+      </div>
+      <div class="arrow">&#8595;<div class="arrow-label">Si intolerancia a IECA</div></div>
+      <div class="flow-row" style="align-items:flex-start; gap:12px">
+        <div class="flow-col" style="max-width:230px">
+          <div class="node node-action-fer" style="width:100%; font-size:.8rem"><strong>No angioedema</strong><br>Sustituir IECA por <strong>ARNI</strong><br>(washout 36h)<br>+ BB + ARM + iSGLT2</div>
+        </div>
+        <div class="flow-col" style="max-width:230px">
+          <div class="node node-warning" style="width:100%; font-size:.8rem"><strong>Angioedema</strong><br>ARNI contraindicado<br>Usar <strong>ARA-II</strong><br>+ BB + ARM + iSGLT2</div>
+        </div>
+      </div>
+      <div class="arrow">&#8595;<div class="arrow-label">Si sintomas persisten a dosis maxima tolerada del cuarteto</div></div>
+      <div class="node node-action-fer" style="width:480px">
+        <span class="step-num">2</span><strong>Cambiar IECA por ARNI</strong> — washout 36h obligatorio desde IECA
+      </div>
+      <div class="arrow">&#8595;<div class="arrow-label">Evaluar ademas segun situacion clinica</div></div>
+      <div class="flow-row" style="align-items:flex-start; gap:12px">
+        <div class="flow-col" style="max-width:210px">
+          <div class="node node-action-fer" style="width:100%; font-size:.8rem"><strong>FC mayor o igual 70 lpm (75 NICE) + RS + FE menor o igual 35%</strong><br>Anadir Ivabradina</div>
+        </div>
+        <div class="flow-col" style="max-width:210px">
+          <div class="node node-action-fer" style="width:100%; font-size:.8rem"><strong>Deficit de hierro + Hb menor de 150 g/L</strong><br>Hierro IV <span class="pill pill-new">NICE 2025</span></div>
+        </div>
+        <div class="flow-col" style="max-width:210px">
+          <div class="node node-action-fer" style="width:100%; font-size:.8rem"><strong>QRS mayor o igual 130ms + BRI + FE menor o igual 35%</strong><br>TRC y/o DAI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IC-FEp -->
+<section id="fep" class="section">
+  <div class="section-title" style="color: var(--fep)">IC con Fraccion de Eyeccion Preservada</div>
+  <div class="section-subtitle">FEVI mayor o igual 50% — La forma mas frecuente en geriatria — ARM + iSGLT2 como nuevas recomendaciones NICE 2025</div>
+  <div class="prose">
+    <h3>El sindrome geriatrico por excelencia</h3>
+    <p>La IC-FEp supone en torno al <strong>50% de todos los casos de IC</strong>, con prevalencia creciente especialmente en mujeres mayores. Su mortalidad anual es comparable a la IC-FEr (25-30%), pero casi la mitad de las muertes son de causa no cardiologica. El pronostico esta determinado en gran medida por las comorbilidades extracardiacas.</p>
+    <div class="callout nice"><strong>NICE 2025 — Nueva recomendacion:</strong> Considerar ARM + iSGLT2 en IC-FEp. Sin recomendacion especifica para IECA, ARA-II, ARNI o BB como tratamiento de la IC-FEp per se (salvo indicacion por comorbilidades).</div>
+    <div class="callout fep"><strong>iSGLT2 (empagliflozina, dapagliflozina 10 mg/dia):</strong> Primera clase farmacologica con evidencia positiva en IC-FEp. EMPEROR-Preserved y DELIVER demostraron reduccion de hospitalizaciones. Matiz: beneficio de empagliflozina atenuado en pacientes con FEVI mayor del 60% (subanálisis EMPEROR-Preserved). NICE 2025 lo recomienda via TA929 y TA902.</div>
+    <div class="callout fep"><strong>ARM (espironolactona/eplerenona):</strong> NICE 2025 anade nueva recomendacion de considerar ARM en IC-FEp (evidencia: TOPCAT, FINEARTS-HF). Riesgo de hiperpotasemia requiere monitorizacion cuidadosa, especialmente en ancianos. Finerenona (FINEARTS-HF 2023): evaluacion coste-efectividad NICE prevista 2026.</div>
+    <div class="callout fep"><strong>Hipertension arterial:</strong> Presente en 75-85% de los pacientes. Control intensivo de PA prioritario. IECA o ARA-II indicados si HTA asociada.</div>
+    <div class="callout fep"><strong>Fibrilacion auricular:</strong> Control de frecuencia (objetivo 60-110 lpm) con betabloqueantes cardioselectivos o digoxina. Anticoagulacion con ACOD (apixaban preferido en mayores de 80 anos).</div>
+    <h3>Farmacos sin evidencia especifica en IC-FEp</h3>
+    <p>IECA, ARA-II, ARNI y betabloqueantes no tienen evidencia sobre morbimortalidad en IC-FEp per se. Los betabloqueantes estan indicados si coexiste FA o cardiopatia isquemica. Ivabradina, nitratos orales y digoxina no han demostrado mejoria en este subtipo.</p>
+  </div>
+  <div class="algo-wrap">
+    <div class="algo-title">Algoritmo Terapeutico — IC-FEp Cronica (NICE 2025)</div>
+    <div class="flow">
+      <div class="node node-start" style="width:380px">Paciente con IC-FEp (FEVI mayor o igual 50%)</div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-fep" style="width:480px"><span class="step-num">1</span><strong>Diureticos de asa</strong> — tratar congestion activa<ul class="steps"><li>Dosis minima eficaz — ajustar segun peso y sintomas</li><li>En anciano: riesgo de deshidratacion y deterioro renal</li></ul></div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-fep" style="width:480px"><span class="step-num">2</span><strong>iSGLT2</strong> (dapagliflozina o empagliflozina 10 mg/dia) <span class="pill pill-ia">I/A ESC 2023</span> <span class="pill pill-new">NICE 2025</span><ul class="steps"><li>Primera terapia modificadora en IC-FEp</li><li>FEVI mayor del 60%: beneficio atenuado (EMPEROR-Preserved)</li></ul></div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-fep" style="width:480px"><span class="step-num">3</span><strong>ARM</strong> (espironolactona 25 mg/dia) <span class="pill pill-new">NICE 2025</span><ul class="steps"><li>Evidencia: TOPCAT, FINEARTS-HF</li><li>Monitorizar K y Cr estrechamente — especial precaucion en mayores de 75 anos</li><li>Finerenona: evaluacion NICE 2026</li></ul></div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-fep" style="width:480px"><span class="step-num">4</span><strong>Control estricto de comorbilidades</strong><ul class="steps"><li>HTA: objetivo PA menor de 130/80 mmHg — IECA o ARA-II preferidos</li><li>FA: anticoagulacion + control FC 60-110 lpm</li><li>Obesidad: perdida de peso activa + ejercicio aerobico</li><li>DM2: iSGLT2 o arGLP-1 — evitar glitazonas</li></ul></div>
+      <div class="arrow">&#8595;<div class="arrow-label">No indicados de rutina en IC-FEp</div></div>
+      <div class="node node-warning" style="width:480px"><strong>No indicados de rutina:</strong> BB salvo FA o isquemia — ARNI — ivabradina — digoxina — nitratos orales</div>
+    </div>
+  </div>
+</section>
+
+<!-- IC-FElr -->
+<section id="felr" class="section">
+  <div class="section-title" style="color: var(--felr)">IC con Fraccion de Eyeccion Levemente Reducida</div>
+  <div class="section-subtitle">FEVI 40-49% — Primera vez incluida en NICE 2025 — Zona de transicion con evidencia emergente</div>
+  <div class="prose">
+    <h3>Una categoria en evolucion — ahora reconocida por NICE</h3>
+    <p>La IC-FElr fue reconocida como entidad propia en las guias ESC 2016 y consolidada en 2021/2023. <strong>NICE 2025 la incluye por primera vez</strong>, recomendando considerar el cuarteto farmacologico. Excepcion importante: el modelado de coste-efectividad de NICE 2025 concluye que el ARNI no es coste-efectivo frente al ARA-II en este subtipo, por lo que no se recomienda en IC-FElr.</p>
+    <div class="callout felr"><strong>iSGLT2:</strong> Evidencia mas solida en este rango de FEVI. DELIVER incluyo pacientes con FEVI mayor del 40% y demostro reduccion significativa de muerte CV mas hospitalizacion IC. NICE 2025 recomienda via TA902 y TA929.</div>
+    <div class="callout felr"><strong>IECA+BB+ARM:</strong> Considerar (evidencia baja-moderada). PEACE (IECA), Cleland IPD (BB), FINEARTS-HF y TOPCAT (ARM), CHARM (ARA-II). Mismas advertencias que en IC-FEr respecto a funcion renal y potasio en el anciano.</div>
+    <div class="callout felr"><strong>ARNI — excepcion NICE 2025:</strong> No recomendado en IC-FElr por no ser coste-efectivo frente a ARA-II en la modelizacion economica de NICE. ESC/AHA si contemplan su uso en este rango.</div>
+    <h3>Aspectos especificos en geriatria</h3>
+    <p>La IC-FElr es mas frecuente en ancianos con HTA de larga evolucion. La FEVI puede fluctuar entre subtipo FEr y FEp, por lo que debe reevaluarse periodicamente. Aplicar las mismas precauciones geriátricas que en IC-FEr para ARM e iSGLT2.</p>
+  </div>
+  <div class="algo-wrap">
+    <div class="algo-title">Algoritmo Terapeutico — IC-FElr (NICE 2025)</div>
+    <div class="flow">
+      <div class="node node-start" style="width:400px">Paciente con IC-FElr (FEVI 40-49%)</div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-felr" style="width:480px"><span class="step-num">1</span><strong>Diureticos</strong> si congestion + <strong>iSGLT2</strong> <span class="pill pill-ia">I/A ESC 2023</span> <span class="pill pill-new">NICE 2025</span><ul class="steps"><li>Dapagliflozina o empagliflozina 10 mg/dia — mejor evidencia en este rango</li></ul></div>
+      <div class="arrow">&#8595;<div class="arrow-label">Si sintomas persisten — considerar</div></div>
+      <div class="node node-action-felr" style="width:480px"><span class="step-num">2</span><strong>IECA + Betabloqueante + ARM</strong> <span class="pill pill-new">NICE 2025</span><ul class="steps"><li>Evidencia baja-moderada certeza (PEACE, Cleland IPD, FINEARTS-HF, CHARM)</li><li>Si intolerancia a IECA: ARA-II (ARNI no recomendado en FElr por NICE 2025)</li><li>Precaucion especial en funcion renal y K en anciano mayor de 75 anos</li></ul></div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-felr" style="width:480px"><span class="step-num">3</span><strong>Control de comorbilidades y reevaluacion de FEVI</strong><ul class="steps"><li>HTA, FA, DM2, ERC — tratar activamente</li><li>La FEVI puede migrar hacia FEr o FEp — reevaluar periodicamente</li><li>Anticoagulacion si FA (CHA2DS2-VASc)</li></ul></div>
+      <div class="arrow">&#8595;<div class="arrow-label">Diferencia clave respecto a IC-FEr</div></div>
+      <div class="node node-warning" style="width:480px"><strong>ARNI no recomendado en IC-FElr (NICE 2025)</strong> — no coste-efectivo frente a ARA-II en modelizacion. DAI y TRC: evidencia limitada en este rango de FEVI.</div>
+    </div>
+  </div>
+</section>
+
+<!-- AGUDA -->
+<section id="aguda" class="section">
+  <div class="section-title" style="color: var(--aguda)">Descompensacion Aguda de IC</div>
+  <div class="section-subtitle">Manejo urgente — Identificacion del factor precipitante — Estabilizacion hemodinamica</div>
+  <div class="prose">
+    <h3>La descompensacion como ventana de oportunidad</h3>
+    <p>La mayoria de las hospitalizaciones por IC se deben a <strong>congestion</strong> mas que a bajo gasto. Identificar y tratar precozmente el factor precipitante es tan importante como el tratamiento sintomatico. Los principales factores precipitantes son: infeccion, FA de nueva aparicion, SCA, abandono terapeutico, ingesta excesiva de sal o liquidos, y uso de AINEs o corticoides.</p>
+    <p>En el anciano, la descompensacion puede presentarse con sintomas atipicos: confusion, caidas, anorexia o delirium, sin disnea prominente. El delirium hospitalario en IC tiene mal pronostico.</p>
+    <h3>Evaluacion inicial: tres preguntas clave</h3>
+    <p>El protocolo SEMI 2022 propone: <strong>(1) Hay congestion?</strong> (disnea, ortopnea, edemas, aumento de peso, ingurgitacion yugular, lineas B en ecografia pulmonar). <strong>(2) Hay bajo gasto?</strong> (mareo, extremidades frias, astenia intensa, vena cava colapsada). <strong>(3) Criterios de gravedad?</strong> (NYHA IV, edema agudo de pulmon, SCA, taquiarritmia grave, PA menor de 100 mmHg, deterioro renal grave).</p>
+    <div class="callout aguda"><strong>Escalada diuretica:</strong> (1) Duplicar dosis diuretico de asa. (2) Anadir tiazida. (3) Triple terapia: asa + tiazida + ARM. (4) Diuretico de asa IV en hospital de dia. (5) Si refractario: considerar dialisis peritoneal domiciliaria.</div>
+    <h3>Hierro IV en la descompensacion — NICE 2025</h3>
+    <p>Evaluar deficit de hierro en todo paciente con IC-FEr descompensado. Solicitar ferritina, TSAT y hemoglobina. Si Hb menor de 150 g/L mas (TSAT menor del 20% o ferritina menor de 100 ng/ml): considerar hierro IV. Evidencia: AFFIRM-AHF, FAIR-HF2 (Anker, JAMA 2025), IRONMAN.</p>
+    <h3>Criterios al alta</h3>
+    <p>El paciente debe estar euvolemico (sin signos de congestion, peso seco registrado, NT-proBNP en descenso). El factor desencadenante debe estar corregido. Revisar y optimizar el tratamiento neurohormonal. Programar consulta con equipo de IC en las primeras 2 semanas.</p>
+  </div>
+  <div class="algo-wrap">
+    <div class="algo-title">Algoritmo — Descompensacion Aguda de IC</div>
+    <div class="flow">
+      <div class="node node-start" style="width:440px">Consulta no programada por empeoramiento IC<br><span style="font-size:.8rem;opacity:.8">(disnea aumentada, ortopnea, edemas, aumento de peso)</span></div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-action-aguda" style="width:480px"><strong>Evaluacion inicial</strong><ul class="steps"><li>Constantes: TA, FC, SatO2, peso — ECG</li><li>Analitica: Na+, K+, Cr, Urea, NT-proBNP, ferritina, TSAT, Hb</li><li>Eco clinica: lineas B, VCI, funcion ventricular</li><li>Identificar factor precipitante</li></ul></div>
+      <div class="arrow">&#8595;</div>
+      <div style="display:flex; gap:14px; width:100%; justify-content:center; align-items:flex-start; flex-wrap:wrap">
+        <div style="flex:1; min-width:190px; max-width:230px; display:flex; flex-direction:column; align-items:center">
+          <div class="node node-warning" style="width:100%; text-align:center; font-size:.82rem; font-weight:600">Criterios de GRAVEDAD?</div>
+          <div class="arrow">&#8595;<div class="arrow-label">SI</div></div>
+          <div class="node node-action-aguda" style="width:100%; font-size:.8rem"><strong>Hospitalizacion urgente</strong><ul class="steps"><li>O2 si SatO2 menor de 94%</li><li>Furosemida IV</li><li>Soporte vasodilatador/inotropico</li><li>Monitorizacion continua</li></ul></div>
+        </div>
+        <div style="flex:1; min-width:190px; max-width:230px; display:flex; flex-direction:column; align-items:center">
+          <div class="node node-warning" style="width:100%; text-align:center; font-size:.82rem; font-weight:600">Solo congestion?</div>
+          <div class="arrow">&#8595;<div class="arrow-label">Sin gravedad</div></div>
+          <div class="node node-action-aguda" style="width:100%; font-size:.8rem"><strong>Hospital de dia / ambulatorio</strong><ul class="steps"><li>Furosemida IV misma dosis oral</li><li>Monitorizar diuresis y peso</li><li>Escalada si resistencia</li><li>Control en 2-4 dias</li></ul></div>
+        </div>
+        <div style="flex:1; min-width:190px; max-width:230px; display:flex; flex-direction:column; align-items:center">
+          <div class="node node-warning" style="width:100%; text-align:center; font-size:.82rem; font-weight:600">Leve sin bajo gasto?</div>
+          <div class="arrow">&#8595;<div class="arrow-label">Telefonica</div></div>
+          <div class="node node-action-aguda" style="width:100%; font-size:.8rem"><strong>No presencial</strong><ul class="steps"><li>Ajuste oral de diureticos</li><li>Educacion autocuidado</li><li>Control 3-5 dias</li></ul></div>
+        </div>
+      </div>
+      <div class="arrow" style="margin-top:12px">&#8595;<div class="arrow-label">Al alta del episodio</div></div>
+      <div class="node node-action-aguda" style="width:480px"><strong>Alta y seguimiento</strong><ul class="steps"><li>Euvolemico — peso seco registrado — factor precipitante corregido</li><li>Evaluar deficit hierro: hierro IV si indicado (NICE 2025)</li><li>Revisar y optimizar GDMT — estrategia STRONG-HF</li><li>AP en 1 semana — equipo IC en 2 semanas</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANZADA -->
+<section id="avanzada" class="section">
+  <div class="section-title" style="color: var(--avanzada)">IC Avanzada y Cuidados Paliativos</div>
+  <div class="section-subtitle">Estadio D — Refractaria a GDMT optimo — Decisiones en el final de la vida</div>
+  <div class="prose">
+    <h3>Definicion y criterios</h3>
+    <p>La IC avanzada (estadio D) se define por sintomas graves y persistentes pese a tratamiento medico optimizado, hospitalizaciones recurrentes, deterioro severo de la capacidad de ejercicio (test 6 minutos menor de 300 m; VO2 pico menor de 12-14 mL/kg/min) y disfuncion cardiaca severa documentada. El protocolo SEMI 2022 establece criterios de derivacion: edad menor de 75 anos sin comorbilidades mayores, disfuncion cardiaca severa, sintomas severos y persistentes pese a GDMT, y al menos un ingreso en el ultimo ano.</p>
+    <h3>Opciones terapeuticas en IC avanzada</h3>
+    <p><strong>Trasplante cardiaco:</strong> Tratamiento de eleccion cuando es posible. Las restricciones de edad y comorbilidades limitan su aplicacion en ancianos.</p>
+    <p><strong>Dispositivos de asistencia ventricular (DAV):</strong> Como puente al trasplante, a la recuperacion, o como terapia de destino. En ancianos, los beneficios deben sopesarse con el riesgo de complicaciones.</p>
+    <p><strong>Levosimendan:</strong> Uso intermitente para reducir hospitalizaciones y mejorar sintomas (LION-HEART). No mejora la supervivencia a largo plazo.</p>
+    <h3>Cuidados paliativos: integracion precoz</h3>
+    <p>Las guias son unanimes: los cuidados paliativos deben integrarse de forma precoz, en paralelo al tratamiento activo. El control de sintomas incluye: opiaceos para disnea y dolor; benzodiacepinas para agitacion; antidepresivos si depresion.</p>
+    <div class="callout avanzada"><strong>Planificacion anticipada de cuidados:</strong> Discutir con el paciente y familia los objetivos terapeuticos, las directivas anticipadas y las preferencias de lugar de fallecimiento. Evaluar la desactivacion del DAI/TRC si ya no esta alineada con los objetivos del paciente. En ancianos con deterioro cognitivo, involucrar al cuidador principal desde el inicio. Usar NAT:PD-HF y NECPAL para identificar necesidades paliativas especializadas.</div>
+  </div>
+  <div class="algo-wrap">
+    <div class="algo-title">Algoritmo — IC Avanzada y Continuum Paliativo</div>
+    <div class="flow">
+      <div class="node node-start" style="width:440px">IC sintomatica pese a GDMT optimo — Una o mas hospitalizaciones por ano — Deterioro funcional</div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-warning" style="width:480px"><strong>Candidato a terapia avanzada?</strong><ul class="steps"><li>Edad menor de 75 anos sin comorbilidades mayores</li><li>FEVI severamente deprimida — VO2 pico menor de 12-14 mL/kg/min</li><li>Motivacion y soporte social adecuados</li></ul></div>
+      <div class="arrow">&#8595;</div>
+      <div style="display:flex; gap:14px; width:100%; justify-content:center; flex-wrap:wrap">
+        <div style="flex:1; min-width:200px; max-width:230px; display:flex; flex-direction:column; align-items:center">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--avanzada); letter-spacing:.1em; margin-bottom:6px; text-align:center">SI — CANDIDATO</div>
+          <div class="node node-action-avanzada" style="width:100%; font-size:.8rem"><strong>Derivar a Unidad IC Avanzada</strong><ul class="steps"><li>Evaluacion para trasplante cardiaco</li><li>DAV como puente o destino</li><li>Levosimendan intermitente</li></ul></div>
+        </div>
+        <div style="flex:1; min-width:200px; max-width:230px; display:flex; flex-direction:column; align-items:center">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:.1em; margin-bottom:6px; text-align:center">NO O ANCIANO FRAGIL</div>
+          <div class="node node-action-avanzada" style="width:100%; font-size:.8rem"><strong>Optimizar GDMT + Paliativos</strong><ul class="steps"><li>Titular hasta maxima tolerancia</li><li>Dialisis peritoneal si sindrome cardiorrenal</li><li>Control sintomas: morfina, benzodiacepinas</li></ul></div>
+        </div>
+      </div>
+      <div class="arrow" style="margin-top:12px">&#8595;<div class="arrow-label">Siempre — independientemente de la opcion elegida</div></div>
+      <div class="node" style="width:480px; background:rgba(227,179,65,.08); border:1.5px solid rgba(227,179,65,.25); color:#e3b341"><strong>Planificacion Anticipada de Cuidados</strong><ul class="steps"><li>Objetivos terapeuticos — Directivas anticipadas</li><li>Evaluar DAI/TRC: desactivar si no alineado con objetivos del paciente</li><li>NAT:PD-HF / NECPAL para identificar necesidades paliativas</li><li>Comunicacion honesta con paciente y familia</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALGORITMO GLOBAL -->
+<section id="algo" class="section">
+  <div class="section-title">Algoritmo Global de Decision</div>
+  <div class="section-subtitle">Desde la sospecha diagnostica hasta la estrategia terapeutica segun tipo y fase — Actualizado NICE 2025</div>
+  <div class="algo-svg-wrap">
+    <div class="algo-title">Flujo Completo — Diagnostico · Clasificacion · Tratamiento</div>
+    <div class="flow">
+      <div class="node node-start" style="width:520px">SOSPECHA DE IC<br><span style="font-size:.82rem; font-weight:400; opacity:.8">Sintomas (disnea, ortopnea, edemas, fatiga) con o sin Signos (ingurgitacion yugular, galope, crepitantes)</span></div>
+      <div class="arrow">&#8595;</div>
+      <div class="node" style="width:520px; background:rgba(88,166,255,.08); border:1.5px solid rgba(88,166,255,.3); color:#79c0ff">
+        <strong>Evaluacion Diagnostica Inicial</strong>
+        <ul class="steps">
+          <li>ECG — Rx torax — Analitica (Hb, Fe, ferritina, TSAT, Cr, K, TSH)</li>
+          <li>Peptidos: BNP mayor o igual 35 pg/mL o NT-proBNP mayor o igual 125 pg/mL</li>
+          <li><strong>Ecocardiograma:</strong> siempre y precozmente — la FEVI es la clave clasificatoria</li>
+          <li>Anciano: valorar fragilidad (FRAIL/Fried), cognicion (MoCA), funcionalidad (Barthel)</li>
+        </ul>
+      </div>
+      <div class="arrow">&#8595;</div>
+      <div class="node node-warning" style="width:520px; text-align:center; font-size:.95rem"><strong>FEVI en ecocardiograma</strong><br><span style="font-size:.8rem">La clasificacion por fraccion de eyeccion determina la estrategia terapeutica</span></div>
+      <div class="arrow">&#8595;</div>
+      <div class="flow-row" style="gap:12px; align-items:flex-start">
+        <div class="flow-col">
+          <div class="flow-col-title" style="background:rgba(63,185,80,.12); color:var(--fer)">FE menor del 40% — IC-FEr</div>
+          <div class="node node-action-fer" style="width:100%">
+            <strong>Cuarteto simultaneo</strong> <span class="pill pill-new">NICE 2025</span>
+            <ul class="steps">
+              <li>IECA o ARNI + Betabloqueante</li>
+              <li>ARM (monitorizar K/Cr en mayores de 75a)</li>
+              <li>iSGLT2 — Clase I/A</li>
+              <li>Hierro IV si deficit (nuevo NICE 2025)</li>
+              <li>Ivabradina si FC mayor o igual 70 lpm + RS</li>
+              <li>DAI/TRC segun criterios</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flow-col">
+          <div class="flow-col-title" style="background:rgba(163,113,247,.12); color:var(--felr)">FE 40-49% — IC-FElr</div>
+          <div class="node node-action-felr" style="width:100%">
+            <strong>Considerar cuarteto</strong> <span class="pill pill-new">NICE 2025</span>
+            <ul class="steps">
+              <li>iSGLT2 — mejor evidencia</li>
+              <li>IECA+BB+ARM: considerar</li>
+              <li>ARNI: NO recomendado (NICE 2025)</li>
+              <li>Control comorbilidades</li>
+              <li>Reevaluar FEVI periodicamente</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flow-col">
+          <div class="flow-col-title" style="background:rgba(210,167,121,.12); color:var(--fep)">FE mayor o igual 50% — IC-FEp</div>
+          <div class="node node-action-fep" style="width:100%">
+            <strong>ARM + iSGLT2</strong> <span class="pill pill-new">NICE 2025</span>
+            <ul class="steps">
+              <li>iSGLT2 — Clase I/A ESC 2023</li>
+              <li>ARM — nueva rec. NICE 2025</li>
+              <li>Control HTA, FA, obesidad, DM</li>
+              <li>Finerenona: NICE 2026</li>
+              <li>FEVI mayor del 60%: beneficio iSGLT2 atenuado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="arrow" style="margin-top:16px">&#8595;<div class="arrow-label">Para todos los tipos — evaluar tambien la fase de la enfermedad</div></div>
+      <div class="node node-warning" style="width:520px; text-align:center"><strong>Fase de la enfermedad</strong></div>
+      <div class="arrow">&#8595;</div>
+      <div class="flow-row" style="gap:12px; align-items:flex-start; flex-wrap:wrap">
+        <div class="flow-col">
+          <div class="flow-col-title" style="background:rgba(88,166,255,.1); color:#79c0ff">Cronica estable</div>
+          <div class="node" style="width:100%; background:rgba(88,166,255,.07); border:1.5px solid rgba(88,166,255,.25); color:#79c0ff; font-size:.8rem"><strong>GDMT optimizado</strong><ul class="steps"><li>Iniciar y titular todos los farmacos</li><li>Seguimiento programado</li><li>Educacion en autocuidado</li><li>Rehabilitacion cardiaca</li></ul></div>
+        </div>
+        <div class="flow-col">
+          <div class="flow-col-title" style="background:rgba(248,81,73,.1); color:var(--aguda)">Descompensacion aguda</div>
+          <div class="node node-action-aguda" style="width:100%; font-size:.8rem"><strong>Tratar urgente</strong><ul class="steps"><li>Identificar factor precipitante</li><li>Furosemida IV</li><li>Evaluar deficit de hierro</li><li>No iniciar BB ni ARNI en agudo</li></ul></div>
+        </div>
+        <div class="flow-col">
+          <div class="flow-col-title" style="background:rgba(227,179,65,.1); color:var(--avanzada)">IC Avanzada</div>
+          <div class="node node-action-avanzada" style="width:100%; font-size:.8rem"><strong>Estadio D</strong><ul class="steps"><li>Valorar trasplante o DAV</li><li>Paliativos siempre en paralelo</li><li>NAT:PD-HF / NECPAL</li><li>Plan anticipado de cuidados</li></ul></div>
+        </div>
+      </div>
+      <div class="arrow" style="margin-top:16px">&#8595;<div class="arrow-label">Siempre — en todos los tipos y fases</div></div>
+      <div class="node node-universal" style="width:520px; font-size:.88rem">
+        <strong style="color:#cdd9e5">Medidas Universales (todos los pacientes)</strong>
+        <ul class="steps" style="color:#adbac7">
+          <li>Restriccion de sal menor de 2 g/dia — Liquidos 1.5-2 L/dia (individualizar)</li>
+          <li>Peso diario — Deteccion precoz signos de alarma</li>
+          <li>Ejercicio aerobico supervisado (IC estable)</li>
+          <li>Vacunacion gripe y neumococo — Evitar AINEs</li>
+          <li>Revision de polifarmacia — Herramientas STOPP/START</li>
+          <li>Fragilidad y deterioro cognitivo: condicionar todo el manejo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:20px; padding:14px 20px; background:rgba(88,166,255,.05); border:1px solid rgba(88,166,255,.15); border-radius:8px; font-size:.82rem; color:var(--muted)">
+    <strong style="color:#79c0ff">Nota metodologica:</strong> Este algoritmo integra ESC 2021/2023, AHA/ACC 2022/2024, NICE NG106 septiembre 2025 (Miles et al. BMJ 2026) y SEMI 2022. Divergencias preservadas: NICE 2025 abandona el secuencial en IC-FEr — iSGLT2 pasa a primera linea simultanea — hierro IV nueva recomendacion NICE — IC-FElr reconocida por primera vez — ARNI no recomendado en IC-FElr (NICE) — ARM nuevo en IC-FEp — ivabradina umbral FC mayor o igual 70 lpm (ESC/AHA) vs mayor o igual 75 lpm (NICE). En el paciente anciano, la fragilidad, comorbilidades y objetivos individuales deben modular toda decision terapeutica.
+  </div>
+</section>
+
+</div>
+
+<div class="page-footer">
+  ESC Guidelines 2021/2023 · AHA/ACC/HFSA 2022 · NICE NG106 septiembre 2025 (Miles et al. BMJ 2026;392:s266) · SEMI Protocolo IC Cronica 2022 · Manual Cardiopatia Anciano (Diez Villanueva coord. 2018) · Warner et al. JPPR 2022 · Ferreira JP et al. JACC HF 2019 · DAPA-HF · EMPEROR-Reduced · EMPEROR-Preserved · DELIVER · FINEARTS-HF · AFFIRM-AHF · FAIR-HF2 (JAMA 2025) · IRONMAN<br>
+  Elaborado con asistencia de Claude — Anthropic · Vitoria-Gasteiz, 2026 · Documento orientativo: no sustituye el juicio clinico individual
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.remove('active'); });
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top: 100, behavior: 'smooth'});
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Farmacológico IC – Dosis</title>
+<style>
+  body { font-family: Arial, sans-serif; font-size: 12px; margin: 20px; background: #f5f5f5; }
+  h2 { color: #1a3a5c; font-size: 15px; margin-bottom: 4px; }
+  p.subtitle { color: #555; font-size: 11px; margin-top: 0; margin-bottom: 6px; }
+  .update-badge { display:inline-block; background:#c0392b; color:white; font-size:10px; font-weight:bold; padding:2px 8px; border-radius:3px; margin-bottom:10px; }
+  table { border-collapse: collapse; width: 100%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 18px; }
+  th { background: #1a3a5c; color: white; padding: 7px 8px; text-align: center; font-size: 11px; border: 1px solid #ccc; }
+  th.sub { background: #2e5c8a; }
+  td { padding: 5px 8px; border: 1px solid #ddd; vertical-align: top; font-size: 11px; line-height: 1.4; }
+  tr:nth-child(even) td { background: #f0f5fb; }
+  tr:hover td { background: #dce8f5; }
+  td.drug { font-weight: bold; color: #1a3a5c; background: #e8f0f8 !important; width: 12%; }
+  td.class { font-weight: bold; color: white; background: #2e5c8a !important; text-align:center; font-size:11px; }
+  .warn { color: #c0392b; font-weight: bold; font-size: 10px; }
+  .note-g { color: #8a5c00; font-size: 10px; }
+  .new { color: #c0392b; font-size: 10px; font-weight:bold; }
+  .note { font-size: 10px; color: #555; margin-top: 10px; background: #fff8e1; border-left: 4px solid #f0a500; padding: 10px 14px; border-radius: 3px; }
+  .note-new { font-size: 10px; color: #444; margin-top: 8px; background: #fdecea; border-left: 4px solid #c0392b; padding: 10px 14px; border-radius: 3px; }
+  .section-title { background: #1a3a5c; color: white; padding: 5px 10px; font-size: 12px; font-weight: bold; margin-top: 16px; margin-bottom: 0; border-radius: 3px 3px 0 0; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .tab { padding:5px 14px; border-radius:4px; font-size:11px; font-weight:bold; cursor:pointer; border:2px solid #1a3a5c; color:#1a3a5c; background:white; }
+  .tab.active { background:#1a3a5c; color:white; }
+  .tabcontent { display:none; }
+  .tabcontent.active { display:block; }
+</style>
+</head>
+<nav class="menu-navegacion">
+    <a href="index.html">Algoritmo</a>
+    <a href="comparativa.html">Guías GPC</a>
+    <a href="farmacos.html">Farmacología</a>
+    <a href="renal.html">Función Renal</a>
+</nav>
+<h2>Referencia Farmacológica con Dosis – Insuficiencia Cardíaca</h2>
+<p class="subtitle">Basado en ESC 2021 · AHA/ACC/HFSA 2022 · NICE NG106 (sep 2025) · Manual IC España · Ajustes geriátricos</p>
+<div class="update-badge">⚠ NICE 2025: hierro IV incorporado · cuarteto simultáneo desde inicio</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('pilar')">Cuarteto farmacológico</button>
+  <button class="tab" onclick="showTab('add')">Fármacos adicionales</button>
+  <button class="tab" onclick="showTab('hfpef')">IC-FEp / IC-FElr</button>
+  <button class="tab" onclick="showTab('hierro')">Hierro IV</button>
+</div>
+
+<!-- PESTAÑA 1: CUARTETO -->
+<div id="pilar" class="tabcontent active">
+<div class="section-title">1. CUARTETO FARMACOLÓGICO — IC-FEr (FE ≤40%)</div>
+<table>
+<thead>
+  <tr>
+    <th style="width:10%">Fármaco</th>
+    <th style="width:11%">Dosis inicial</th>
+    <th style="width:12%">Dosis objetivo</th>
+    <th style="width:13%">Dosis en ancianos</th>
+    <th style="width:12%">Ajuste renal</th>
+    <th style="width:12%">Contraindicaciones clave</th>
+    <th style="width:10%">Monitorización</th>
+    <th style="width:20%">Notas clínicas</th>
+  </tr>
+</thead>
+<tbody>
+  <tr><td colspan="8" class="class">INHIBIDORES DEL ECA (IECA)</td></tr>
+  <tr>
+    <td class="drug">Enalapril</td>
+    <td>2,5 mg/12h</td>
+    <td>10–20 mg/12h</td>
+    <td>2,5 mg/12–24h<br><span class="note-g">Inicio prudente</span></td>
+    <td>FG 30-60: reducir dosis<br>FG &lt;30: contraindicado o mín. 2,5mg/d</td>
+    <td>Angioedema previo, hiperpotasemia grave, estenosis bilateral renal</td>
+    <td>Cr, K⁺ 1-2 sem tras inicio y cada cambio de dosis</td>
+    <td>Ensayo de referencia: CONSENSUS, SOLVD. Tos seca en ~10–15%</td>
+  </tr>
+  <tr>
+    <td class="drug">Ramipril</td>
+    <td>1,25–2,5 mg/12h</td>
+    <td>5 mg/12h</td>
+    <td>1,25 mg/d<br><span class="note-g">Precaución</span></td>
+    <td>FG 30-60: max 5mg/d<br>FG &lt;30: evitar</td>
+    <td>Igual que enalapril</td>
+    <td>Cr, K⁺</td>
+    <td>Alternativa habitual a enalapril</td>
+  </tr>
+  <tr>
+    <td class="drug">Lisinopril</td>
+    <td>2,5–5 mg/d</td>
+    <td>20–35 mg/d</td>
+    <td>2,5 mg/d</td>
+    <td>FG 10-30: max 5mg/d<br>FG &lt;10: evitar</td>
+    <td>Igual que enalapril</td>
+    <td>Cr, K⁺</td>
+    <td>ATLAS: mayor dosis asociada a menor mortalidad</td>
+  </tr>
+
+  <tr><td colspan="8" class="class">BETABLOQUEANTES (BB)</td></tr>
+  <tr>
+    <td class="drug">Carvedilol</td>
+    <td>3,125 mg/12h</td>
+    <td>25 mg/12h<br>(50 mg/12h si >85 kg)</td>
+    <td>3,125 mg/12h<br><span class="note-g">Doblar cada 2 sem si tolera</span></td>
+    <td>Sin ajuste renal</td>
+    <td>Asma, BAV 2-3º, bradicardia &lt;60 lpm, shock</td>
+    <td>FC, PA, síntomas</td>
+    <td>Ensayo: COPERNICUS. α y β bloqueante. Puede aumentar glucemia</td>
+  </tr>
+  <tr>
+    <td class="drug">Bisoprolol</td>
+    <td>1,25 mg/d</td>
+    <td>10 mg/d</td>
+    <td>1,25 mg/d<br><span class="note-g">Preferible en ancianos (cardioselectivo)</span></td>
+    <td>FG &lt;20: max 10mg/d (precaución)</td>
+    <td>Igual carvedilol</td>
+    <td>FC, PA</td>
+    <td>Ensayo: CIBIS-II. β1 selectivo. Preferido en EPOC leve</td>
+  </tr>
+  <tr>
+    <td class="drug">Metoprolol succinato</td>
+    <td>12,5–25 mg/d</td>
+    <td>200 mg/d</td>
+    <td>12,5 mg/d</td>
+    <td>Sin ajuste necesario</td>
+    <td>Igual carvedilol</td>
+    <td>FC, PA</td>
+    <td>Ensayo: MERIT-HF. Formulación CR/XL obligatoria (no tartrato)</td>
+  </tr>
+  <tr>
+    <td class="drug">Nebivolol</td>
+    <td>1,25 mg/d</td>
+    <td>10 mg/d</td>
+    <td>1,25 mg/d<br><span class="note-g">Especialmente indicado en ≥70 años</span></td>
+    <td>FG &lt;30: iniciar 2,5 mg/d</td>
+    <td>Igual carvedilol</td>
+    <td>FC, PA</td>
+    <td>Ensayo: SENIORS (≥70 años). Vasodilatador (NO). Mejor tolerado en ancianos</td>
+  </tr>
+
+  <tr><td colspan="8" class="class">ANTAGONISTAS DEL RECEPTOR DE MINERALOCORTICOIDES (ARM)</td></tr>
+  <tr>
+    <td class="drug">Eplerenona</td>
+    <td>25 mg/d</td>
+    <td>50 mg/d</td>
+    <td>25 mg/d o en días alternos<br><span class="warn">⚠ ≥75 años: mayor riesgo renal</span></td>
+    <td>FG 30-60: 25mg/d o alternos<br>FG &lt;30: contraindicado</td>
+    <td>K⁺ &gt;5 mmol/L, FG &lt;30, uso con IECA+ARA-II</td>
+    <td>K⁺, Cr a 1-2 sem, luego 3-6 meses</td>
+    <td>Ensayo: EPHESUS (post-IAM), EMPHASIS-HF. Menor ginecomastia que espironolactona. <span class="warn">Mayor deterioro renal en ≥75 años (Warner et al. 2022; Ferreira JP et al. 2019)</span></td>
+  </tr>
+  <tr>
+    <td class="drug">Espironolactona</td>
+    <td>25 mg/d</td>
+    <td>50 mg/d</td>
+    <td>12,5–25 mg/d o alternos<br><span class="warn">⚠ ≥75 años: monitorización estrecha</span></td>
+    <td>FG 30-60: 25mg/d<br>FG &lt;30: contraindicado</td>
+    <td>Igual eplerenona. Ginecomastia, mastalgia</td>
+    <td>K⁺, Cr</td>
+    <td>Ensayo: RALES. Más económica. Mayor riesgo de efectos antiandrogénicos</td>
+  </tr>
+
+  <tr><td colspan="8" class="class">INHIBIDORES SGLT2 (iSGLT2)</td></tr>
+  <tr>
+    <td class="drug">Dapagliflozina</td>
+    <td>10 mg/d</td>
+    <td>10 mg/d<br>(dosis única)</td>
+    <td>10 mg/d<br><span class="note-g">Sin ajuste por edad</span></td>
+    <td>FG 25-45: usar con precaución<br>FG &lt;25: no recomendado</td>
+    <td>ITU recurrente, DKA, FG &lt;25</td>
+    <td>FG, glucosa, signos infección genital</td>
+    <td>Ensayo: DAPA-HF. Beneficio independiente de DM2. <span class="note-g">Beneficio atenuado si FE >60%</span></td>
+  </tr>
+  <tr>
+    <td class="drug">Empagliflozina</td>
+    <td>10 mg/d</td>
+    <td>10 mg/d<br>(dosis única)</td>
+    <td>10 mg/d<br><span class="note-g">Sin ajuste por edad</span></td>
+    <td>FG 20-45: usar con precaución<br>FG &lt;20: no recomendado</td>
+    <td>Igual dapagliflozina</td>
+    <td>FG, glucosa</td>
+    <td>Ensayo: EMPEROR-Reduced (FEr), EMPEROR-Preserved (FEp). <span class="note-g">Beneficio atenuado si FE >60%</span></td>
+  </tr>
+</tbody>
+</table>
+</div>
+
+<!-- PESTAÑA 2: ADICIONALES -->
+<div id="add" class="tabcontent">
+<div class="section-title">2. FÁRMACOS ADICIONALES — IC-FEr</div>
+<table>
+<thead>
+  <tr>
+    <th style="width:10%">Fármaco</th>
+    <th style="width:11%">Dosis inicial</th>
+    <th style="width:12%">Dosis objetivo</th>
+    <th style="width:13%">Dosis en ancianos</th>
+    <th style="width:12%">Ajuste renal</th>
+    <th style="width:12%">Contraindicaciones</th>
+    <th style="width:10%">Monitorización</th>
+    <th style="width:20%">Notas clínicas</th>
+  </tr>
+</thead>
+<tbody>
+  <tr><td colspan="8" class="class">ARNI</td></tr>
+  <tr>
+    <td class="drug">Sacubitrilo-Valsartán</td>
+    <td>24/26 mg/12h<br>(si IECA previo)<br>49/51 mg/12h<br>(si ya con ARA-II)</td>
+    <td>97/103 mg/12h</td>
+    <td>24/26 mg/12h<br><span class="note-g">Titular lentamente</span></td>
+    <td>FG 30-60: inicio cauteloso<br>FG &lt;30: no recomendado</td>
+    <td><span class="warn">Angioedema previo a IECA/ARNI</span><br>Combinación con IECA (washout 36h obligatorio)<br>Embarazo</td>
+    <td>PA, Cr, K⁺, síntomas angioedema</td>
+    <td>Ensayo: PARADIGM-HF. Sustitución de IECA, nunca adición. NICE 2025: indicar si síntomas persisten o si intolerancia no-angioedema a IECA</td>
+  </tr>
+
+  <tr><td colspan="8" class="class">IVABRADINA</td></tr>
+  <tr>
+    <td class="drug">Ivabradina</td>
+    <td>5 mg/12h</td>
+    <td>7,5 mg/12h</td>
+    <td>2,5–5 mg/12h<br><span class="note-g">Mayor riesgo bradicardia</span></td>
+    <td>Sin ajuste renal</td>
+    <td>FA, BAV, bradicardia &lt;60 lpm, uso con diltiazem/verapamilo</td>
+    <td>FC (objetivo 55-60 lpm)</td>
+    <td>Ensayo: SHIFT. <b>Umbral FC:</b> ESC/AHA/Manual ≥70 lpm · NICE ≥75 lpm · PBS Australia >77 lpm. Solo en ritmo sinusal, FE ≤35%, con BB máx. tolerado o intolerancia</td>
+  </tr>
+
+  <tr><td colspan="8" class="class">HIDRALAZINA + NITRATOS</td></tr>
+  <tr>
+    <td class="drug">Hidralazina + Dinitrato isosorbida</td>
+    <td>Hid: 25 mg/8h<br>DNIS: 20 mg/8h</td>
+    <td>Hid: 75 mg/8h<br>DNIS: 40 mg/8h</td>
+    <td>Hid: 10–25 mg/8h<br><span class="note-g">Hipotensión frecuente</span></td>
+    <td>Reducir dosis si FG &lt;30</td>
+    <td>Hipotensión grave, lupus inducido por fármacos</td>
+    <td>PA, síntomas lupus</td>
+    <td>Ensayo A-HeFT (raza negra). Alternativa si intolerancia IECA/ARNI/ARA-II. Importante la adherencia (3 tomas/día)</td>
+  </tr>
+
+  <tr><td colspan="8" class="class">DIGOXINA</td></tr>
+  <tr>
+    <td class="drug">Digoxina</td>
+    <td>0,0625–0,125 mg/d</td>
+    <td>0,125–0,25 mg/d</td>
+    <td><span class="warn">⚠ 0,0625 mg/d o en días alternos</span><br>Objetivo nivel: 0,5–0,9 ng/mL</td>
+    <td>FG 30-60: 0,0625–0,125 mg/d<br>FG &lt;30: evitar o dosis mínima</td>
+    <td>BAV 2-3º, WPW, hipopotasemia no corregida</td>
+    <td>Niveles séricos, ECG, K⁺, Cr</td>
+    <td>Ventana terapéutica estrecha. Niveles >1,2 ng/mL asociados a mayor mortalidad. <span class="warn">Especial precaución en ancianos y deterioro renal</span></td>
+  </tr>
+
+  <tr><td colspan="8" class="class">DIURÉTICOS DE ASA</td></tr>
+  <tr>
+    <td class="drug">Furosemida</td>
+    <td>20–40 mg/d</td>
+    <td>Según respuesta diurética</td>
+    <td>20 mg/d<br><span class="note-g">Riesgo deshidratación y caídas</span></td>
+    <td>FG &lt;30: aumentar dosis (resistencia diurética)</td>
+    <td>Anuria, hipovolemia grave</td>
+    <td>Peso diario, PA, Cr, K⁺, Na⁺</td>
+    <td>No mejora pronóstico (solo síntomas). Ajustar según retención hidrosalina. En ancianos: riesgo caídas, incontinencia</td>
+  </tr>
+  <tr>
+    <td class="drug">Torasemida</td>
+    <td>5–10 mg/d</td>
+    <td>10–20 mg/d</td>
+    <td>5 mg/d</td>
+    <td>Mayor eficacia que furosemida en FG &lt;30</td>
+    <td>Igual furosemida</td>
+    <td>Igual furosemida</td>
+    <td>Mayor biodisponibilidad oral. Puede ser preferible en IC avanzada con mala absorción intestinal</td>
+  </tr>
+</tbody>
+</table>
+</div>
+
+<!-- PESTAÑA 3: HFpEF / HFmrEF -->
+<div id="hfpef" class="tabcontent">
+<div class="section-title">3. IC-FEp (FE ≥50%) e IC-FElr (FE 41-49%) — NICE 2025</div>
+<table>
+<thead>
+  <tr>
+    <th style="width:13%">Fármaco</th>
+    <th style="width:10%">Subtipo</th>
+    <th style="width:11%">Dosis inicial</th>
+    <th style="width:11%">Dosis objetivo</th>
+    <th style="width:13%">Dosis ancianos</th>
+    <th style="width:12%">Ajuste renal</th>
+    <th style="width:14%">Evidencia clave</th>
+    <th style="width:16%">Notas</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="drug">Empagliflozina</td>
+    <td>FEp + FElr</td>
+    <td>10 mg/d</td>
+    <td>10 mg/d</td>
+    <td>10 mg/d (sin ajuste)</td>
+    <td>FG &lt;20: no recomendado</td>
+    <td>EMPEROR-Preserved, DELIVER</td>
+    <td><span class="new">NICE 2025 (TA929)</span>. Beneficio atenuado FE >60%</td>
+  </tr>
+  <tr>
+    <td class="drug">Dapagliflozina</td>
+    <td>FEp + FElr</td>
+    <td>10 mg/d</td>
+    <td>10 mg/d</td>
+    <td>10 mg/d (sin ajuste)</td>
+    <td>FG &lt;25: no recomendado</td>
+    <td>DELIVER</td>
+    <td><span class="new">NICE 2025 (TA902)</span>. Beneficio atenuado FE >60%</td>
+  </tr>
+  <tr>
+    <td class="drug">Espironolactona</td>
+    <td>FEp + FElr</td>
+    <td>25 mg/d</td>
+    <td>25–50 mg/d</td>
+    <td>12,5–25 mg/d<br><span class="warn">⚠ Monitorizar K⁺ y Cr</span></td>
+    <td>FG &lt;30: contraindicado</td>
+    <td>TOPCAT, FINEARTS-HF</td>
+    <td><span class="new">NICE 2025: nueva recomendación en FEp/FElr</span>. Riesgo hiperpotasemia. Finerenona: evaluación NICE 2026</td>
+  </tr>
+  <tr>
+    <td class="drug">Finerenona</td>
+    <td>FEp + FElr</td>
+    <td>10–20 mg/d</td>
+    <td>20 mg/d</td>
+    <td>10 mg/d</td>
+    <td>FG &lt;25: no recomendado</td>
+    <td>FINEARTS-HF (2023)</td>
+    <td>ARM no esteroideo. <span class="new">Evaluación coste-efectividad NICE prevista 2026</span>. No recomendado aún por NICE</td>
+  </tr>
+  <tr>
+    <td class="drug">IECA / BB / ARA-II</td>
+    <td>FElr</td>
+    <td>Ver pestaña cuarteto</td>
+    <td>Ver pestaña cuarteto</td>
+    <td>Ver pestaña cuarteto</td>
+    <td>Ver pestaña cuarteto</td>
+    <td>PEACE (IECA), Cleland IPD (BB), CHARM (ARB)</td>
+    <td><span class="new">NICE 2025: considerar en FElr</span>. Evidencia baja-moderada certeza. ARNI no recomendado en FElr (no coste-efectivo)</td>
+  </tr>
+</tbody>
+</table>
+</div>
+
+<!-- PESTAÑA 4: HIERRO IV -->
+<div id="hierro" class="tabcontent">
+<div class="section-title">4. HIERRO INTRAVENOSO — Nueva recomendación NICE 2025 (solo HFrEF)</div>
+<table>
+<thead>
+  <tr>
+    <th style="width:15%">Preparado</th>
+    <th style="width:12%">Indicación NICE 2025</th>
+    <th style="width:14%">Criterios</th>
+    <th style="width:14%">Dosis / pauta</th>
+    <th style="width:12%">Ajuste renal</th>
+    <th style="width:13%">Monitorización</th>
+    <th style="width:20%">Evidencia</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="drug">Carboxialtosa férrica</td>
+    <td><span class="new">✔ Considerar<br>(HFrEF)</span></td>
+    <td>Hb &lt;150 g/L<br>+ TSAT &lt;20%<br>o Ferritina &lt;100 ng/ml</td>
+    <td>500–1000 mg IV<br>Dosis única o repetir según déficit<br>Calcular con fórmula Ganzoni o ficha técnica</td>
+    <td>Segura en FG ≥15<br>Precaución FG &lt;15</td>
+    <td>Ferritina, TSAT, Hb a 4-12 sem tras dosis</td>
+    <td>FAIR-HF (Anker 2009), CONFIRM-HF (Ponikowski 2015), FAIR-HF2 (Anker 2025, JAMA), IRONMAN (Kalra 2022). Mejora tolerancia ejercicio y CV de vida. Inconsistencia en reducción hospitalizaciones</td>
+  </tr>
+  <tr>
+    <td class="drug">Hierro sacarosa</td>
+    <td><span class="new">✔ Considerar<br>(HFrEF)</span></td>
+    <td>Igual que carboxialtosa</td>
+    <td>100–200 mg IV por sesión<br>Múltiples dosis hasta alcanzar déficit</td>
+    <td>Segura en FG ≥15</td>
+    <td>Igual</td>
+    <td>Incluida en NICE 2025. Más antigua, requiere múltiples administraciones</td>
+  </tr>
+  <tr>
+    <td class="drug">Derisomaltosa férrica</td>
+    <td><span class="new">✔ Considerar<br>(HFrEF)</span></td>
+    <td>Igual que carboxialtosa</td>
+    <td>500–1000 mg IV<br>Dosis única posible</td>
+    <td>Segura en FG ≥15</td>
+    <td>Igual</td>
+    <td>IRONMAN (Kalra, Lancet 2022). Alternativa a carboxialtosa con perfil similar</td>
+  </tr>
+  <tr>
+    <td class="drug">Hierro oral</td>
+    <td><span style="color:#b0b0b0">No recomendado en IC</span></td>
+    <td>—</td>
+    <td>—</td>
+    <td>—</td>
+    <td>—</td>
+    <td>IRONOUT-HF: hierro oral no demostró beneficio en IC-FEr con déficit de hierro</td>
+  </tr>
+</tbody>
+</table>
+<div class="note-new">
+  <b>⚠ Importante NICE 2025 sobre hierro IV:</b> La recomendación de hierro IV aplica <u>solo a HFrEF</u>. Para HFmrEF y HFpEF la evidencia es insuficiente — NICE la identifica como pregunta de investigación futura. Si se detecta anemia por déficit de hierro, investigar causas alternativas antes de atribuirla a la IC.
+</div>
+</div>
+
+<div class="note">
+  <b>Notas generales:</b><br><br>
+  <b>Cuarteto simultáneo (NICE 2025):</b> El orden de introducción de los 4 fármacos debe basarse en síntomas, comorbilidades, fragilidad y preferencias del paciente. No es necesario optimizar la dosis de un fármaco antes de introducir el siguiente.<br><br>
+  <b>Tolerancia en ancianos:</b> Aumentos de creatinina hasta +50% y K⁺ hasta 5,5 mmol/L son aceptables sin suspender tratamiento (NICE 2025). Quelantes de potasio disponibles: patiromer (TA623) y SZC (TA599).<br><br>
+  <b>ARM ≥75 años:</b> Mayor riesgo de deterioro renal e hiperpotasemia (Warner et al. 2022, JACC HF; Ferreira JP et al. 2019, JACC HF). Monitorización estrecha de K⁺ y creatinina.<br><br>
+  <b>iSGLT2 y FE muy preservada:</b> Beneficio atenuado si FE >60%. Considerar relación beneficio/riesgo en este subgrupo.<br><br>
+  <b>Abreviaturas:</b> FG = filtrado glomerular (mL/min/1,73m²); Cr = creatinina; K⁺ = potasio; PA = presión arterial; FC = frecuencia cardíaca; DM2 = diabetes mellitus tipo 2; DKA = cetoacidosis diabética; CV = calidad de vida; TSAT = saturación de transferrina; Hb = hemoglobina.
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tabcontent').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
