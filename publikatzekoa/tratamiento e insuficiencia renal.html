@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<title>Ajuste Renal IC</title>
+<style>
+  body { font-family: Arial, sans-serif; font-size: 12px; margin: 20px; background: #f5f5f5; }
+  h2 { color: #1a3a5c; font-size: 15px; margin-bottom: 4px; }
+  p.subtitle { color: #555; font-size: 11px; margin-top: 0; margin-bottom: 6px; }
+  .update-badge { display:inline-block; background:#c0392b; color:white; font-size:10px; font-weight:bold; padding:2px 8px; border-radius:3px; margin-bottom:10px; }
+  table { border-collapse: collapse; width: 100%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.1); margin-bottom: 18px; }
+  th { background: #1a3a5c; color: white; padding: 7px 8px; text-align: center; font-size: 11px; border: 1px solid #ccc; }
+  td { padding: 5px 8px; border: 1px solid #ddd; vertical-align: middle; font-size: 11px; line-height: 1.4; text-align: center; }
+  td.drug { font-weight: bold; color: #1a3a5c; background: #e8f0f8 !important; text-align: left; width: 13%; }
+  td.class { font-weight: bold; color: white; background: #2e5c8a !important; text-align: center; font-size: 11px; }
+  td.left { text-align: left; }
+  .verde { background: #d4edda !important; color: #155724; font-weight: bold; }
+  .amarillo { background: #fff3cd !important; color: #856404; font-weight: bold; }
+  .naranja { background: #ffe0b2 !important; color: #bf360c; font-weight: bold; }
+  .rojo { background: #f8d7da !important; color: #721c24; font-weight: bold; }
+  .gris { background: #e2e3e5 !important; color: #6c757d; font-style: italic; }
+  .warn { color: #c0392b; font-weight: bold; font-size: 10px; }
+  .note-g { color: #8a5c00; font-size: 10px; }
+  .new { color: #c0392b; font-size: 10px; font-weight: bold; }
+  .note { font-size: 10px; color: #555; margin-top: 10px; background: #fff8e1; border-left: 4px solid #f0a500; padding: 10px 14px; border-radius: 3px; }
+  .note-new { font-size: 10px; color: #444; margin-top: 8px; background: #fdecea; border-left: 4px solid #c0392b; padding: 10px 14px; border-radius: 3px; }
+  .section-title { background: #1a3a5c; color: white; padding: 5px 10px; font-size: 12px; font-weight: bold; margin-top: 16px; margin-bottom: 0; border-radius: 3px 3px 0 0; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; font-size: 10.5px; align-items: center; }
+  .legend span { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 3px; font-weight: bold; }
+  .lg { background: #d4edda; color: #155724; }
+  .la { background: #fff3cd; color: #856404; }
+  .ln { background: #ffe0b2; color: #bf360c; }
+  .lr { background: #f8d7da; color: #721c24; }
+  .lgr { background: #e2e3e5; color: #6c757d; }
+</style>
+</head>
+<nav class="menu-navegacion">
+    <a href="index.html">Algoritmo</a>
+    <a href="comparativa.html">Guías GPC</a>
+    <a href="farmacos.html">Farmacología</a>
+    <a href="renal.html">Función Renal</a>
+</nav>
+<h2>Ajuste de Dosis según Función Renal – Insuficiencia Cardíaca</h2>
+<p class="subtitle">Basado en ESC 2021 · AHA/ACC/HFSA 2022 · NICE NG106 (sep 2025) · Ficha técnica EMA · Ajustes geriátricos</p>
+<div class="update-badge">⚠ NICE 2025: tolerancia Cr +50% y K⁺ ≤5,5 mmol/L sin suspender tratamiento</div>
+
+<div class="legend">
+  <span class="lg">✔ Sin restricción / dosis normal</span>
+  <span class="la">⚠ Reducir dosis / precaución</span>
+  <span class="ln">⚠⚠ Dosis mínima / uso muy cauteloso</span>
+  <span class="lr">✘ Contraindicado / evitar</span>
+  <span class="lgr">— Sin ajuste renal / no aplica</span>
+</div>
+
+<div class="section-title">A. CUARTETO FARMACOLÓGICO (IC-FEr)</div>
+<table>
+<thead>
+  <tr>
+    <th style="width:13%">Fármaco</th>
+    <th style="width:12%">FG ≥60<br>Normal</th>
+    <th style="width:13%">FG 45–59<br>ERC leve</th>
+    <th style="width:13%">FG 30–44<br>ERC moderada</th>
+    <th style="width:13%">FG 15–29<br>ERC grave</th>
+    <th style="width:10%">FG &lt;15<br>/ Diálisis</th>
+    <th style="width:26%">Notas específicas</th>
+  </tr>
+</thead>
+<tbody>
+  <tr><td colspan="7" class="class">IECA</td></tr>
+  <tr>
+    <td class="drug">Enalapril</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="amarillo">Reducir 50%<br>Iniciar 2,5 mg/12h</td>
+    <td class="naranja">2,5 mg/d<br>Monitorizar</td>
+    <td class="rojo">Contraindicado</td>
+    <td class="left">Aumentos de Cr hasta +50% aceptables sin suspender (NICE 2025). Suspender si Cr +>50% o K⁺ >5,5</td>
+  </tr>
+  <tr>
+    <td class="drug">Ramipril</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="amarillo">Max 5 mg/d</td>
+    <td class="naranja">1,25–2,5 mg/d</td>
+    <td class="rojo">Evitar</td>
+    <td class="left">Mayor acumulación de metabolitos activos en ERC grave</td>
+  </tr>
+  <tr>
+    <td class="drug">Lisinopril</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="amarillo">Reducir dosis</td>
+    <td class="naranja">Max 5 mg/d</td>
+    <td class="rojo">Evitar<br>(FG &lt;10)</td>
+    <td class="left">Eliminación exclusivamente renal; mayor riesgo acumulación</td>
+  </tr>
+  <tr><td colspan="7" class="class">BETABLOQUEANTES</td></tr>
+  <tr>
+    <td class="drug">Bisoprolol</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="amarillo">Precaución<br>Max 10 mg/d</td>
+    <td class="amarillo">Precaución</td>
+    <td class="left">Eliminación mixta (renal + hepática). Generalmente bien tolerado en ERC</td>
+  </tr>
+  <tr>
+    <td class="drug">Carvedilol</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Sin ajuste</td>
+    <td class="verde">Sin ajuste</td>
+    <td class="left">Eliminación principalmente hepática. No requiere ajuste renal</td>
+  </tr>
+  <tr>
+    <td class="drug">Metoprolol succinato</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Sin ajuste</td>
+    <td class="verde">Sin ajuste</td>
+    <td class="left">Eliminación hepática. Seguro en ERC. Formulación CR/XL obligatoria</td>
+  </tr>
+  <tr>
+    <td class="drug">Nebivolol</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="amarillo">Precaución</td>
+    <td class="naranja">Iniciar 2,5 mg/d</td>
+    <td class="naranja">2,5 mg/d<br>Monitorizar</td>
+    <td class="left">Eliminación mixta. Preferido en ancianos ≥70 años (SENIORS)</td>
+  </tr>
+  <tr><td colspan="7" class="class">ARM</td></tr>
+  <tr>
+    <td class="drug">Eplerenona</td>
+    <td class="verde">25–50 mg/d</td>
+    <td class="amarillo">25 mg/d</td>
+    <td class="naranja">25 mg/d o alternos<br><span class="warn">⚠ ≥75 años: máx. cautela</span></td>
+    <td class="rojo">Contraindicado<br>(FG &lt;30)</td>
+    <td class="rojo">Contraindicado</td>
+    <td class="left"><span class="warn">Mayor riesgo hiperpotasemia y deterioro renal en ≥75 años (Warner 2022, Ferreira 2019)</span>. K⁺ y Cr a 1-2 sem</td>
+  </tr>
+  <tr>
+    <td class="drug">Espironolactona</td>
+    <td class="verde">25–50 mg/d</td>
+    <td class="amarillo">25 mg/d</td>
+    <td class="naranja">12,5–25 mg/d<br><span class="warn">⚠ ≥75 años: máx. cautela</span></td>
+    <td class="rojo">Contraindicado<br>(FG &lt;30)</td>
+    <td class="rojo">Contraindicado</td>
+    <td class="left">Igual que eplerenona. Si K⁺ >5,5: valorar quelante (patiromer, SZC) antes de suspender</td>
+  </tr>
+  <tr><td colspan="7" class="class">iSGLT2</td></tr>
+  <tr>
+    <td class="drug">Dapagliflozina</td>
+    <td class="verde">10 mg/d</td>
+    <td class="verde">10 mg/d</td>
+    <td class="amarillo">10 mg/d<br>Precaución FG 30-44</td>
+    <td class="naranja">Precaución<br>FG 25-29</td>
+    <td class="rojo">No recomendado<br>FG &lt;25</td>
+    <td class="left">El efecto glucosúrico se reduce con FG bajo, pero el beneficio CV/IC persiste parcialmente. Mantener hasta FG ≥25 si tolera</td>
+  </tr>
+  <tr>
+    <td class="drug">Empagliflozina</td>
+    <td class="verde">10 mg/d</td>
+    <td class="verde">10 mg/d</td>
+    <td class="amarillo">10 mg/d<br>Precaución FG 30-44</td>
+    <td class="naranja">Precaución<br>FG 20-29</td>
+    <td class="rojo">No recomendado<br>FG &lt;20</td>
+    <td class="left">Similar a dapagliflozina. Umbral de FG ligeramente diferente entre ambos según ficha técnica</td>
+  </tr>
+</tbody>
+</table>
+
+<div class="section-title">B. ARNI Y FÁRMACOS ADICIONALES</div>
+<table>
+<thead>
+  <tr>
+    <th style="width:13%">Fármaco</th>
+    <th style="width:12%">FG ≥60</th>
+    <th style="width:13%">FG 45–59</th>
+    <th style="width:13%">FG 30–44</th>
+    <th style="width:13%">FG 15–29</th>
+    <th style="width:10%">FG &lt;15</th>
+    <th style="width:26%">Notas específicas</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="drug">Sacubitrilo-Valsartán (ARNI)</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="amarillo">Inicio cauteloso<br>24/26 mg/12h</td>
+    <td class="naranja">No recomendado<br>por ficha técnica</td>
+    <td class="rojo">Contraindicado</td>
+    <td class="left">Washout 36h obligatorio desde IECA. Monitorizar PA, Cr, K⁺. Datos limitados en FG &lt;30</td>
+  </tr>
+  <tr>
+    <td class="drug">Ivabradina</td>
+    <td class="gris">Sin ajuste renal</td>
+    <td class="gris">Sin ajuste renal</td>
+    <td class="gris">Sin ajuste renal</td>
+    <td class="gris">Sin ajuste renal</td>
+    <td class="gris">Sin ajuste renal</td>
+    <td class="left">No eliminación renal significativa. Ajuste solo por FC (objetivo 55-60 lpm). <b>FC umbral: ≥70 ESC/AHA · ≥75 NICE</b></td>
+  </tr>
+  <tr>
+    <td class="drug">Furosemida</td>
+    <td class="verde">Dosis habitual</td>
+    <td class="verde">Dosis habitual</td>
+    <td class="amarillo">Puede necesitar aumentar dosis (resistencia)</td>
+    <td class="naranja">Dosis altas requeridas</td>
+    <td class="naranja">Dosis muy altas<br>IV si necesario</td>
+    <td class="left">En ERC grave puede requerir dosis >160-200 mg/d. Considerar torasemida por mejor biodisponibilidad</td>
+  </tr>
+  <tr>
+    <td class="drug">Torasemida</td>
+    <td class="verde">Dosis habitual</td>
+    <td class="verde">Dosis habitual</td>
+    <td class="verde">Sin ajuste</td>
+    <td class="amarillo">Precaución</td>
+    <td class="amarillo">Precaución</td>
+    <td class="left">Mejor biodisponibilidad oral que furosemida en ERC. Preferible en IC avanzada con mala absorción</td>
+  </tr>
+  <tr>
+    <td class="drug">Digoxina</td>
+    <td class="verde">0,125–0,25 mg/d</td>
+    <td class="amarillo">0,0625–0,125 mg/d</td>
+    <td class="naranja">0,0625 mg/d<br>o alternos</td>
+    <td class="rojo">Evitar<br>Riesgo toxicidad</td>
+    <td class="rojo">Contraindicado<br>/ muy excep.</td>
+    <td class="left"><span class="warn">Eliminación renal exclusiva. Acumulación grave en ERC. Monitorizar niveles (objetivo 0,5–0,9 ng/mL). Especial riesgo en ancianos</span></td>
+  </tr>
+  <tr>
+    <td class="drug">Hidralazina</td>
+    <td class="verde">Dosis normal</td>
+    <td class="verde">Dosis normal</td>
+    <td class="amarillo">Reducir dosis</td>
+    <td class="naranja">Dosis mínima</td>
+    <td class="naranja">Precaución</td>
+    <td class="left">Eliminación hepática principalmente. Reducir dosis en ERC moderada-grave por hipotensión</td>
+  </tr>
+</tbody>
+</table>
+
+<div class="section-title">C. HIERRO IV — Ajuste renal (nueva recomendación NICE 2025)</div>
+<table>
+<thead>
+  <tr>
+    <th style="width:18%">Preparado</th>
+    <th style="width:13%">FG ≥60</th>
+    <th style="width:13%">FG 30–59</th>
+    <th style="width:13%">FG 15–29</th>
+    <th style="width:10%">FG &lt;15</th>
+    <th style="width:33%">Notas</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td class="drug">Carboxialtosa férrica</td>
+    <td class="verde">Sin restricción</td>
+    <td class="verde">Sin restricción</td>
+    <td class="amarillo">Precaución<br>Monitorizar</td>
+    <td class="naranja">Datos limitados</td>
+    <td class="left"><span class="new">NICE 2025</span>: Evaluar ferritina, TSAT y Hb. Seguimiento a 4-12 semanas tras dosis</td>
+  </tr>
+  <tr>
+    <td class="drug">Hierro sacarosa</td>
+    <td class="verde">Sin restricción</td>
+    <td class="verde">Sin restricción</td>
+    <td class="amarillo">Precaución</td>
+    <td class="naranja">Datos limitados</td>
+    <td class="left">Requiere múltiples administraciones. Más experiencia en pacientes renales</td>
+  </tr>
+  <tr>
+    <td class="drug">Derisomaltosa férrica</td>
+    <td class="verde">Sin restricción</td>
+    <td class="verde">Sin restricción</td>
+    <td class="amarillo">Precaución</td>
+    <td class="naranja">Datos limitados</td>
+    <td class="left">IRONMAN. Perfil similar a carboxialtosa. Dosis única posible</td>
+  </tr>
+</tbody>
+</table>
+
+<div class="note-new">
+  <b>🔴 Cambios NICE 2025 relevantes para función renal:</b><br><br>
+  <b>Tolerancia de cambios en Cr y K⁺:</b> Aumentos de creatinina hasta +50% y potasio hasta 5,5 mmol/L son <u>aceptables sin suspender ni reducir dosis</u> de IECA/ARNI/ARA-II/ARM. Solo actuar si se superan estos umbrales. Consultar guías locales si se superan.<br><br>
+  <b>Quelantes de potasio:</b> Antes de suspender ARM por hiperpotasemia, considerar patiromer (TA623) o zirconio silicato sódico (SZC, TA599) para mantener el tratamiento.<br><br>
+  <b>Monitorización recomendada:</b> Cr y K⁺ a 1-2 semanas tras inicio o cambio de dosis de IECA/ARNI/ARA-II/ARM, luego cada 3-6 meses en dosis estable, y siempre que la función renal pueda estar comprometida.
+</div>
+
+<div class="note">
+  <b>Notas generales:</b><br><br>
+  <b>ARM en ≥75 años:</b> Mayor riesgo de hiperpotasemia y deterioro de función renal (Warner et al. 2022, JACC HF; Ferreira JP et al. 2019, JACC HF). Considerar dosis menores o administración en días alternos.<br><br>
+  <b>iSGLT2 en ERC:</b> El beneficio CV/IC de los iSGLT2 persiste parcialmente incluso con FG reducido. Mantener hasta umbral mínimo (dapagliflozina FG ≥25; empagliflozina FG ≥20) salvo intolerancia.<br><br>
+  <b>Digoxina:</b> Fármaco de eliminación exclusivamente renal con ventana terapéutica estrecha. Monitorización de niveles séricos obligatoria en cualquier grado de ERC. Objetivo: 0,5–0,9 ng/mL.<br><br>
+  <b>ERC = enfermedad renal crónica; FG = filtrado glomerular (mL/min/1,73m²); Cr = creatinina sérica; K⁺ = potasio; TSAT = saturación de transferrina; Hb = hemoglobina; SZC = zirconio silicato sódico.</b>
+</div>
+
+</body>
+</html>
